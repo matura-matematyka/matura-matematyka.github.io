@@ -72,6 +72,8 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);fl
 .pwnav button{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);padding:6px 12px;border-radius:16px;cursor:pointer;font-size:.88rem}
 .pwnav button:hover{border-color:var(--acc)}.pwnav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
 .ex1{border-top:1px solid var(--line);padding:10px 0}
+.fig{display:block;margin:10px 0;text-align:center}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.steps .fig,.sol .fig{margin:6px 0}
 @media(max-width:700px){
  body{font-size:15.5px}header{padding:16px 14px}header h1{font-size:1.3rem}
  nav{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;gap:5px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}nav button{white-space:nowrap;flex:0 0 auto}
@@ -100,16 +102,28 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);fl
 </table>
 <p class="mut">Układ stron CKE zmienia się co jakiś czas, więc jeśli link prowadzi do ogólnej strony, szukaj w zakładce „Arkusze”.</p>
 </div>
+<div class="card"><h3>Jak wygląda arkusz maturalny (wg Informatora CKE od 2023)</h3>
+<table>
+<tr><th></th><th>Poziom podstawowy</th><th>Poziom rozszerzony</th></tr>
+<tr><td>Czas</td><td>180 min</td><td>180 min</td></tr>
+<tr><td>Liczba punktów</td><td>50</td><td>50</td></tr>
+<tr><td>Zadania</td><td>29–40: zamknięte 20–25 (łącznie 25 pkt, 50%), otwarte 9–15 (łącznie 25 pkt, 50%)</td><td>10–14 zadań otwartych (50 pkt)</td></tr>
+<tr><td>Rodzaje zadań</td><td>zamknięte: wielokrotnego wyboru, prawda/fałsz, dobieranie, luki; otwarte: krótkiej i rozszerzonej odpowiedzi</td><td>otwarte: krótkiej i rozszerzonej odpowiedzi</td></tr>
+<tr><td>Wiązki zadań</td><td colspan="2">zestawy 2–4 zadań we wspólnym kontekście; każde można rozwiązać niezależnie</td></tr>
+<tr><td>Pomoce</td><td colspan="2">linijka, cyrkiel, kalkulator prosty, „Wybrane wzory matematyczne na egzamin maturalny z matematyki”</td></tr>
+</table>
+<p class="mut">Źródło: Informator o egzaminie maturalnym z matematyki od roku szkolnego 2022/2023 (CKE), opisy arkuszy. Sprawdziany na tej stronie są skróconymi wersjami arkusza (mniej zadań), a limit czasu liczony jest proporcjonalnie do liczby punktów: 3,6 min na punkt (180 min na 50 pkt).</p></div>
 <div class="card"><h3>Jak ćwiczyć z arkuszami</h3>
-<ol><li>Zrób arkusz z limitem czasu (170 min na podstawie, 180 min na rozszerzeniu).</li>
+<ol><li>Zrób arkusz z limitem czasu (180 min na obu poziomach – oficjalny egzamin: 180 min i 50 pkt na podstawie i na rozszerzeniu).</li>
 <li>Sprawdź wynik z oficjalnym kluczem i schematem punktowania.</li>
 <li>Każdy błąd zapisz i wróć do niego po kilku dniach.</li></ol></div>
 </section>
 
 <section id="wzory">
 <h2>Karta wzorów z wytłumaczeniem</h2>
-<p class="mut">Pod każdym wzorem jest opis, co oznacza i kiedy go używać. Na egzaminie obowiązuje oficjalna karta CKE.</p>
-<div id="wz"></div>
+<p class="mut">Pod każdym wzorem jest opis, co oznacza i kiedy go używać. Na egzaminie obowiązuje oficjalna karta CKE „Wybrane wzory matematyczne”. Wzory z oznaczeniem ✱ <b>nie występują na karcie CKE</b> – trzeba je znać na pamięć. Wzory z opisem „rozszerzenie” dotyczą tylko poziomu rozszerzonego.</p>
+<div class="lvl" role="tablist"><button id="wzb1" class="on" onclick="setWz(1)">Karta wzorów CKE</button><button id="wzb2" onclick="setWz(2)">Dodatkowe wzory (spoza karty CKE)</button></div>
+<div id="wz"></div><div id="wzd" style="display:none"></div>
 </section>
 
 <section id="klucz">
@@ -145,9 +159,9 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);fl
 </section>
 <section id="spr">
 <h2>Sprawdź wiedzę</h2>
-<p class="mut">Sprawdzian w stylu egzaminu: 20 różnych wersji na każdym poziomie, każda z nowymi zadaniami. Podstawa: Prawda/Fałsz, zadania zamknięte i otwarte. Rozszerzenie: zadania otwarte.</p>
+<p class="mut">Skrócony sprawdzian w stylu egzaminu (oficjalny arkusz: 50 pkt, 180 min; tu mniej zadań, czas proporcjonalny do punktów): 20 różnych wersji na każdym poziomie, każda z nowymi zadaniami. Podstawa: Prawda/Fałsz, zadania zamknięte i otwarte. Rozszerzenie: zadania otwarte.</p>
 <div class="lvl"><button id="sbp" class="on" onclick="setS('p')">Poziom podstawowy</button><button id="sbr" onclick="setS('r')">Poziom rozszerzony</button></div>
-<div class="card"><div class="flt"><select id="sv"></select><label class="chk"><input type="checkbox" id="stm" checked> <span id="stl">Licznik czasu (170 min)</span></label><button class="act" onclick="spStart()">Rozpocznij sprawdzian</button></div></div>
+<div class="card"><div class="flt"><select id="sv"></select><label class="chk"><input type="checkbox" id="stm" checked> <span id="stl">Licznik czasu (3,6 min na punkt, jak na maturze: 180 min na 50 pkt)</span></label><button class="act" onclick="spStart()">Rozpocznij sprawdzian</button></div></div>
 <div id="sprbar"></div>
 <div id="sprbody"></div>
 <div class="card" id="sprres" style="display:none"></div>
@@ -180,15 +194,21 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);fl
 </section>
 
 </main>
+<script src="draw.js"></script>
+<script src="fig0.js"></script>
 <script src="data.js"></script>
+<script src="wzdod.js"></script>
 <script src="data2.js"></script>
 <script src="tf.js"></script>
 <script src="gen.js"></script>
-<script src="zam.js"></script>
 <script src="gen2.js"></script>
+<script src="gen3.js"></script>
+<script src="gen4.js"></script>
+<script src="zam.js"></script>
 <script src="otw.js"></script>
 <script src="spr.js"></script>
 <script src="powt.js"></script>
+<script src="fig1.js"></script>
 <script>
 const tabs=[["arkusze","Arkusze"],["wzory","Karta wzorów"],["klucz","Klucz odpowiedzi"],["pewniaki","Pewniaki"],["kroki","Rozwiązania krok po kroku"],["zamkniete","Zadania zamknięte"],["pf","Prawda/Fałsz"],["otwarte","Zadania otwarte"],["spr","Sprawdź wiedzę"],["powt","Powtórki"]];
 const nav=document.getElementById("nav");

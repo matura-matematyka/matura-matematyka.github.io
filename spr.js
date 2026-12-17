@@ -1,5 +1,5 @@
 /* Sprawdziany: 20 wersji na poziom, nowe zadania generowane deterministycznie dla każdej wersji. */
-const NV=20,SPKEY="matura_spr_v1",MINS={p:170,r:180};
+const NV=20,SPKEY="matura_spr_v1",MINS={p:180,r:180};
 function shufIdx(n,seed){seedR(seed);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(_R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function buildVersion(L,v){
  const V={L,v,tf:[],cl:[],op:[]};
@@ -16,13 +16,13 @@ function buildVersion(L,v){
 let SPlvl="p",SP=null,SPtimer=null;
 function spLoad(){try{return JSON.parse(localStorage.getItem(SPKEY)||"[]")}catch(e){return[]}}
 function spSave(r){try{const a=spLoad();a.unshift(r);localStorage.setItem(SPKEY,JSON.stringify(a.slice(0,60)))}catch(e){}}
-function setS(l){SPlvl=l;document.getElementById("sbp").classList.toggle("on",l==="p");document.getElementById("sbr").classList.toggle("on",l==="r");document.getElementById("stl").textContent=`Licznik czasu (${MINS[l]} min)`;stopTimer();SP=null;document.getElementById("sprbody").innerHTML="";document.getElementById("sprbar").innerHTML="";document.getElementById("sprres").style.display="none";renderHist()}
+function setS(l){SPlvl=l;document.getElementById("sbp").classList.toggle("on",l==="p");document.getElementById("sbr").classList.toggle("on",l==="r");document.getElementById("stl").textContent=`Licznik czasu (3,6 min na punkt, jak na maturze: 180 min na 50 pkt)`;stopTimer();SP=null;document.getElementById("sprbody").innerHTML="";document.getElementById("sprbar").innerHTML="";document.getElementById("sprres").style.display="none";renderHist()}
 function spInit(){const sel=document.getElementById("sv");sel.innerHTML=Array.from({length:NV},(_,i)=>`<option value="${i+1}">Wersja ${i+1}</option>`).join("");setS("p")}
 function stopTimer(){if(SPtimer){clearInterval(SPtimer);SPtimer=null}}
 function fmtT(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return `${h?h+":":""}${String(m).padStart(h?2:1,"0")}:${String(c).padStart(2,"0")}`}
 function spStart(){const v=+document.getElementById("sv").value;SP={V:buildVersion(SPlvl,v),tf:{},cl:{},op:{},rev:{},done:false,start:Date.now(),timed:document.getElementById("stm").checked};
  document.getElementById("sprres").style.display="none";stopTimer();
- if(SP.timed){SP.end=Date.now()+MINS[SPlvl]*60000;SPtimer=setInterval(spTick,1000)}
+ if(SP.timed){SP.end=Date.now()+Math.ceil(SP.V.max*MINS[SPlvl]/50)*60000;SPtimer=setInterval(spTick,1000)}
  renderSP();window.scrollTo(0,document.getElementById("sprbar").offsetTop-60)}
 function spTick(){if(!SP||SP.done){stopTimer();return}const left=Math.round((SP.end-Date.now())/1000);const el=document.getElementById("sptime");if(el)el.textContent=fmtT(left);if(left<=0){stopTimer();spFinish(true)}}
 function spAnswered(){const V=SP.V;let n=0;V.tf.forEach((t,i)=>{if(t.t.s.every((_,j)=>SP.tf[i+"_"+j]!==undefined))n++});V.cl.forEach((_,i)=>{if(SP.cl[i]!==undefined)n++});V.op.forEach((_,i)=>{if(SP.op[i]!==undefined&&SP.op[i]!=="")n++});return n}
@@ -35,7 +35,7 @@ function renderSP(keep){
  if(!SP)return;const y=window.scrollY,V=SP.V,d=SP.done;let h="";const tot=V.tf.length+V.cl.length+V.op.length;
  document.getElementById("sprbar").innerHTML=`<div class="spbar"><div><b>Wersja ${V.v}</b> · poziom ${V.L==="p"?"podstawowy":"rozszerzony"} · max ${V.max} pkt</div><div class="progress"><div id="spfill" style="width:${100*spAnswered()/tot}%"></div></div><div>Zadania: <b id="spcnt">${spAnswered()}/${tot}</b>${SP.timed&&!d?` · Pozostało: <b id="sptime">${fmtT(Math.round((SP.end-Date.now())/1000))}</b>`:""}</div>${d?"":'<button class="act" onclick="spFinish()">Zakończ i oceń</button>'}</div>`;
  let n=0;
- if(V.tf.length){h+="<h3>Część I. Prawda / Fałsz</h3>";V.tf.forEach((t,i)=>{n++;h+=`<div class="card"><h3>Zadanie ${n} <span class="tag">1 pkt</span></h3><p>${t.t.c}</p>`+t.t.s.map((s,j)=>{const a=SP.tf[i+"_"+j];let cl="";let why="";if(d){cl=a===s[1]?"good":"badr";why=`<div class="why">${a===undefined?"Brak odpowiedzi. ":""}Prawidłowo: <b>${s[1]?"P":"F"}</b>. ${s[2]}</div>`}return `<div class="st ${cl}"><div class="stt">${j+1}. ${s[0]}</div><div class="pf"><button class="${a===true?"sel":""}" ${d?"disabled":""} onclick="spPickTF(${i},${j},true)">P</button><button class="${a===false?"sel":""}" ${d?"disabled":""} onclick="spPickTF(${i},${j},false)">F</button></div>${why}</div>`}).join("")+`<div class="mut">Punkt otrzymasz, jeśli wszystkie stwierdzenia są ocenione poprawnie.</div></div>`})}
+ if(V.tf.length){h+="<h3>Część I. Prawda / Fałsz</h3>";V.tf.forEach((t,i)=>{n++;h+=`<div class="card"><h3>Zadanie ${n} <span class="tag">1 pkt</span></h3><p>${t.t.c}</p>${t.t.fig||""}`+t.t.s.map((s,j)=>{const a=SP.tf[i+"_"+j];let cl="";let why="";if(d){cl=a===s[1]?"good":"badr";why=`<div class="why">${a===undefined?"Brak odpowiedzi. ":""}Prawidłowo: <b>${s[1]?"P":"F"}</b>. ${s[2]}</div>`}return `<div class="st ${cl}"><div class="stt">${j+1}. ${s[0]}</div><div class="pf"><button class="${a===true?"sel":""}" ${d?"disabled":""} onclick="spPickTF(${i},${j},true)">P</button><button class="${a===false?"sel":""}" ${d?"disabled":""} onclick="spPickTF(${i},${j},false)">F</button></div>${why}</div>`}).join("")+`<div class="mut">Punkt otrzymasz, jeśli wszystkie stwierdzenia są ocenione poprawnie.</div></div>`})}
  if(V.cl.length){h+="<h3>Część II. Zadania zamknięte</h3>";V.cl.forEach((it,i)=>{n++;const a=SP.cl[i];
   const opts=it.o.map((t,j)=>{let c="opt";if(a===j)c+=" sel";if(d){if(j===it.c)c+=" ok";else if(a===j)c+=" bad"}return `<button class="${c}" ${d?"disabled":""} onclick="spPickCl(${i},${j})"><b>${LET[j]}.</b> ${t}</button>`}).join("");
   h+=`<div class="card"><h3>Zadanie ${n} <span class="tag">1 pkt</span> <span class="tag">${it.t}</span></h3><p>${it.q}</p><div class="opts">${opts}</div>${d?`<div class="sol show"><b>Poprawna odpowiedź: ${LET[it.c]}.</b> ${it.o[it.c]}<ol class="steps">${it.s.map(s=>`<li>${s}</li>`).join("")}</ol></div>`:""}</div>`})}

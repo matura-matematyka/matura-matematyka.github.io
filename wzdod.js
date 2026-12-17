@@ -1,0 +1,116 @@
+/* Dodatkowe wzory: przydatne na maturze, ale NIE MA ich w oficjalnej karcie CKE „Wybrane wzory matematyczne”.
+   Poziom: P = podstawa (i rozszerzenie), R = rozszerzenie, X = rozszerzenie, wiedza pomocnicza (poza wymaganiami wprost).
+   Każdy wzór ma opis użycia, założenia i przykład liczbowy sprawdzony rachunkowo. */
+const WZD_LV={P:"Podstawa i rozszerzenie",R:"Rozszerzenie",X:"Rozszerzenie (pomocnicze, nie wymagane wprost)"};
+const WZD=[
+["Algebra, liczby i procenty",[
+["a²+b² = (a+b)² − 2ab,   (a−b)² = (a+b)² − 4ab","P","Gdy znasz sumę i iloczyn dwóch liczb, ale nie same liczby (zadania typu „oblicz a²+b²”). Zakładamy a, b ∈ ℝ.","a+b=7, ab=10 ⇒ a²+b² = 49 − 20 = 29 (liczby 2 i 5: 4+25=29)."],
+["(a+b+c)² = a²+b²+c² + 2(ab+bc+ca)","P","Kwadrat sumy trzech składników; przydaje się w dowodach nierówności i przy upraszczaniu.","a=1, b=2, c=3: (1+2+3)² = 36 oraz 1+4+9 + 2(2+6+3) = 14 + 22 = 36."],
+["a³+b³ = (a+b)³ − 3ab(a+b),   a³−b³ = (a−b)³ + 3ab(a−b)","R","Sześciany sumy i różnicy wyrażone przez sumę (różnicę) i iloczyn. Wynika z (a±b)³.","a+b=5, ab=6 ⇒ a³+b³ = 125 − 3·6·5 = 35 (liczby 2 i 3: 8+27=35)."],
+["1/(√a − √b) = (√a + √b)/(a − b),   a, b ≥ 0, a ≠ b","P","Usuwanie niewymierności z mianownika: mnożysz licznik i mianownik przez sprzężenie (wzór a²−b²).","1/(√5 − √3) = (√5+√3)/(5−3) = (√5+√3)/2 ≈ 1,984."],
+["zmiana procentowa = (wartość nowa − wartość stara)/wartość stara · 100%","P","Procentowy wzrost (wynik dodatni) lub spadek (ujemny). Podstawą jest zawsze wartość stara.","Cena z 80 zł do 92 zł: 12/80 = 15%. Z 92 zł do 80 zł: −12/92 ≈ −13,0%."],
+["Kₙ = K₀·(1 + p/(100·m))^(m·n)","P","Procent składany z kapitalizacją m razy w roku (karta CKE podaje tylko m=1): p% to oprocentowanie roczne, n – liczba lat.","1000 zł, 12% rocznie, kapitalizacja co kwartał (m=4), 1 rok: 1000·1,03⁴ = 1125,51 zł."],
+["|x| < a ⇔ −a < x < a;   |x| > a ⇔ x < −a lub x > a  (a > 0);   |x| = a ⇔ x = ±a",
+ "P","Rozwiązywanie równań i nierówności z wartością bezwzględną; karta CKE ma wersję z przesunięciem |x−a|. Dla a<0: |x|<a nie ma rozwiązań, a |x|>a jest spełnione zawsze.","|x| ≤ 3 ⇔ x ∈ ⟨−3, 3⟩;  |x| > 3 ⇔ x ∈ (−∞, −3) ∪ (3, ∞)."],
+["|a| = |b| ⇔ a² = b²,   |a| < |b| ⇔ a² < b²,   |f| = g ⇔ g ≥ 0 i (f = g lub f = −g)","R","Podnoszenie do kwadratu usuwa wartości bezwzględne po obu stronach (obie strony nieujemne).","|x−1| < |x+3| ⇔ (x−1)² < (x+3)² ⇔ −2x+1 < 6x+9 ⇔ x > −1."],
+["log_(aᵏ)(bᵐ) = (m/k)·log_a b",   "R","Zamiana podstawy będącej potęgą (wynika ze wzoru na zmianę podstawy). a>0, a≠1, b>0, k≠0.","log₉ 27 = log_(3²)(3³) = 3/2, bo 9^(3/2) = 27."],
+["a^(log_c b) = b^(log_c a)",    "X","Zamiana miejscami podstawy i liczby logarytmowanej w potędze. a, b, c > 0, c ≠ 1.","4^(log₂ 3) = 3^(log₂ 4) = 3² = 9."]
+]],
+["Nierówności i średnie",[
+["(a+b)/2 ≥ √(ab);   a + 1/a ≥ 2 (a>0);   a + 1/a ≤ −2 (a<0)","P","Nierówność między średnią arytmetyczną i geometryczną dla dwóch liczb (a,b ≥ 0). Szacowanie najmniejszej wartości sumy. Równość dla a=b (tu a=1).","x > 0: x + 4/x ≥ 2√(x·4/x) = 4, równość dla x=2."],
+["2ab/(a+b) ≤ √(ab) ≤ (a+b)/2 ≤ √((a²+b²)/2)","R","Pełny łańcuch: średnia harmoniczna ≤ geometryczna ≤ arytmetyczna ≤ kwadratowa (a, b > 0). Na karcie CKE są tylko trzy ostatnie średnie.","a=2, b=8: 3,2 ≤ 4 ≤ 5 ≤ √34 ≈ 5,83."],
+["średnia harmoniczna H = n/(1/a₁ + … + 1/aₙ)","R","Średnia prędkość na tej samej drodze przy różnych prędkościach (a_i > 0).","Tam 60 km/h, z powrotem 40 km/h: H = 2/(1/60+1/40) = 48 km/h."],
+["|b − c| < a < b + c","P","Nierówność trójkąta dla długości boków: trójkąt istnieje wtedy i tylko wtedy, gdy każdy bok jest mniejszy od sumy dwóch pozostałych (i większy od ich różnicy).","Boki 3, 4, x ⇒ 1 < x < 7."],
+["(a₁b₁ + a₂b₂)² ≤ (a₁² + a₂²)(b₁² + b₂²)","X","Nierówność Cauchy’ego–Schwarza dla dwóch par liczb rzeczywistych; równość, gdy a₁/b₁ = a₂/b₂.","(1,2) i (3,4): (3+8)² = 121 ≤ (1+4)(9+16) = 125."]
+]],
+["Ciągi i sumy",[
+["1 + 2 + … + n = n(n+1)/2","P","Suma kolejnych liczb naturalnych (ciąg arytmetyczny, a₁=1, r=1).","1+2+…+100 = 100·101/2 = 5050."],
+["1² + 2² + … + n² = n(n+1)(2n+1)/6;   1³ + … + n³ = [n(n+1)/2]²;   1 + 3 + … + (2n−1) = n²","R","Sumy kwadratów, sześcianów i kolejnych liczb nieparzystych (dowodzi się ich np. indukcyjnie; wzorów nie ma na karcie CKE).","n=5: 1+4+9+16+25 = 55 = 5·6·11/6;  n=4: 1+8+27+64 = 100 = 10²;  n=6: suma sześciu pierwszych nieparzystych = 36."],
+["a₁ = S₁,   aₙ = Sₙ − Sₙ₋₁ dla n ≥ 2","P","Wyraz ciągu z sumy początkowych wyrazów. Pierwszy wyraz liczysz osobno, a potem sprawdzasz, czy wzór pasuje także dla n=1.","Sₙ = n² + 2n: a₁ = 3, aₙ = (n²+2n) − ((n−1)²+2(n−1)) = 2n+1; a₅ = 11 (S₅−S₄ = 35−24)."],
+["aₙ = aₖ + (n−k)·r,   aₙ = aₖ·q^(n−k)","P","Wyraz ciągu arytmetycznego/geometrycznego z dowolnego innego wyrazu (bez wracania do a₁).","a₃=7, a₈=22 ⇒ r = 15/5 = 3, a₁₀ = 22+6 = 28.  Geometryczny: a₂=6, a₅=48 ⇒ q³=8, q=2."],
+["aₖ + … + aₘ = (aₖ + aₘ)/2 · (m − k + 1)","P","Suma wyrazów ciągu arytmetycznego od k-tego do m-tego (liczba składników to m−k+1).","3, 7, 11, … : suma od a₃=11 do a₇=27 = (11+27)/2·5 = 95."],
+["0,(ab) = ab/99;   0,a(b) = (ab − a)/90","P","Zamiana ułamka okresowego na zwykły (szereg geometryczny o ilorazie 1/100 lub 1/10 – na rozszerzeniu).","0,(27) = 27/99 = 3/11;  0,1(6) = (16−1)/90 = 1/6."]
+]],
+["Funkcja kwadratowa, wielomiany, układy",[
+["x₁² + x₂² = (b² − 2ac)/a²,   1/x₁ + 1/x₂ = −b/c,   x₁³ + x₂³ = (3abc − b³)/a³,   |x₁ − x₂| = √Δ/|a|","R","Wyrażenia symetryczne z pierwiastków równania ax²+bx+c=0 (Δ ≥ 0, a ≠ 0, c ≠ 0 dla drugiego). Wynikają ze wzorów Viète’a, które są na karcie CKE.","x² − 5x + 3 = 0: x₁²+x₂² = 25−6 = 19; x₁³+x₂³ = (−45+125)/1 = 80; |x₁−x₂| = √13."],
+["ax² + bx + c > 0 dla każdego x ⇔ a > 0 i Δ < 0;   ax² + bx + c < 0 dla każdego x ⇔ a < 0 i Δ < 0","P","Warunek na to, by trójmian miał stały znak (zadania z parametrem).","x² + mx + 4 > 0 dla każdego x ⇔ m² − 16 < 0 ⇔ m ∈ (−4, 4)."],
+["oba pierwiastki dodatnie ⇔ Δ ≥ 0, x₁+x₂ > 0, x₁x₂ > 0;   różnych znaków ⇔ x₁x₂ < 0 (czyli ac < 0)","R","Warunki dla znaków pierwiastków równania kwadratowego z parametrem (przez wzory Viète’a).","x² − 4x + 3 = 0: Δ=4, suma 4 > 0, iloczyn 3 > 0, więc oba pierwiastki dodatnie (1 i 3)."],
+["schemat Hornera: dzielenie W(x) przez (x − a)","P","Szybkie dzielenie wielomianu: przepisujesz pierwszy współczynnik, a każdy następny to współczynnik + a·(poprzedni wynik). Ostatnia liczba to reszta W(a), pozostałe to współczynniki ilorazu.","x³ − 2x² − 5x + 6 przez (x−3): 1; −2+3·1 = 1; −5+3·1 = −2; 6+3·(−2) = 0 ⇒ iloraz x² + x − 2, reszta 0."],
+["pierwiastki wymierne: jeśli p/q (ułamek nieskracalny) jest pierwiastkiem wielomianu o współczynnikach całkowitych aₙxⁿ+…+a₀, to p | a₀ i q | aₙ","P","Lista kandydatów na pierwiastki. Pierwiastki całkowite (q=1) są w podstawie, wymierne na rozszerzeniu.","2x³ − 3x² − 3x + 2 = 0: kandydaci ±1, ±2, ±½; W(2)=16−12−6+2=0, W(−1)=0, W(½)=0 – to wszystkie trzy pierwiastki."],
+["W(x) = (x−a)ᵏ·Q(x), Q(a) ≠ 0: przy k parzystym wykres w a „odbija się” od osi, przy k nieparzystym przecina oś","R","Nierówności wielomianowe: znak zmienia się tylko w pierwiastkach o nieparzystej krotności.","(x−1)²(x+2) ≥ 0 ⇔ x ≥ −2 (w x=1 znak się nie zmienia, ale x=1 jest rozwiązaniem)."]
+]],
+["Geometria analityczna",[
+["odległość prostych równoległych Ax+By+C₁=0 i Ax+By+C₂=0:  d = |C₁ − C₂|/√(A²+B²)","P","Odległość dwóch prostych równoległych (te same A i B!); wynika ze wzoru na odległość punktu od prostej, który jest na karcie.","3x+4y−2=0 i 3x+4y+8=0: d = |−2−8|/5 = 2."],
+["postać odcinkowa: x/a + y/b = 1  (a, b ≠ 0)","P","Prosta przecina osie w punktach (a, 0) i (0, b); pole trójkąta z osiami to |ab|/2.","3x + 4y = 12 ⇔ x/4 + y/3 = 1: punkty (4,0), (0,3), pole = 6."],
+["styczna do okręgu (x−a)²+(y−b)²=r² w jego punkcie (x₀,y₀):  (x₀−a)(x−a) + (y₀−b)(y−b) = r²","P","Równanie stycznej w punkcie leżącym na okręgu (prostopadła do promienia).","Okrąg x²+y²=25, punkt (3,4): 3x + 4y = 25."],
+["prosta jest styczna do okręgu ⇔ odległość środka od prostej = r","P","Warunek styczności (np. wyznaczanie parametru).","x²+y²=4 i y = x+k, czyli x − y + k = 0: |k|/√2 = 2 ⇒ k = ±2√2."],
+["kąt φ między prostymi y=a₁x+b₁ i y=a₂x+b₂:  tg φ = |(a₁ − a₂)/(1 + a₁a₂)|  (a₁a₂ ≠ −1)","R","Kąt ostry między prostymi (dla a₁a₂ = −1 są prostopadłe).","y=x i y=2x: tg φ = |(1−2)/(1+2)| = 1/3."],
+["normalna do wykresu w x₀:  y − f(x₀) = −(1/f′(x₀))·(x − x₀)  (f′(x₀) ≠ 0)","R","Prosta prostopadła do stycznej w punkcie styczności.","f(x)=x², x₀=1: f′(1)=2, normalna y − 1 = −½(x − 1)."]
+]],
+["Planimetria",[
+["przekątna kwadratu d = a√2;  sześcianu d = a√3;  prostopadłościanu d = √(a²+b²+c²)","P","Dwukrotne użycie twierdzenia Pitagorasa. W kwadracie i sześcianie a to krawędź.","a=4: d=4√2;  sześcian a=5: 5√3;  prostopadłościan 2×3×6: √(4+9+36) = 7."],
+["trójkąty 30°–60°–90°: boki a, a√3, 2a;   45°–45°–90°: a, a, a√2","P","Szybkie obliczanie boków bez trygonometrii (a – bok naprzeciw najmniejszego kąta).","Przeciwprostokątna 10 w trójkącie 30°–60°–90°: krótsza przyprostokątna 5, dłuższa 5√3."],
+["twierdzenie o dwusiecznej: |AD|/|DB| = |AC|/|BC|","P","Dwusieczna kąta C trójkąta ABC przecina bok AB w D i dzieli go w stosunku długości boków przy kącie C.","|AC|=6, |BC|=4, |AB|=5: |AD| = 5·6/10 = 3, |DB| = 2."],
+["długość środkowej: m_c = ½·√(2a² + 2b² − c²);  środkowe dzielą się w stosunku 2:1","P","Środkowa opuszczona na bok c; punkt przecięcia środkowych (środek ciężkości) leży 2/3 od wierzchołka.","Trójkąt 3, 4, 5: środkowa na przeciwprostokątną = ½√(18+32−25) = 2,5 = c/2."],
+["|PA|·|PB| = |PC|·|PD|","X","Dwie proste przechodzące przez P przecinają okrąg w A, B oraz C, D (P wewnątrz lub na zewnątrz okręgu). Szczególny przypadek siecznej i stycznej jest na karcie CKE.","Cięciwy AB i CD przecinają się w P: |PA|=6, |PB|=2, |PC|=3 ⇒ |PD| = 12/3 = 4."],
+["twierdzenie Ptolemeusza (czworokąt wpisany w okrąg): ac + bd = e·f","X","Suma iloczynów przeciwległych boków jest równa iloczynowi przekątnych e, f.","Prostokąt 3×4 (przekątne 5): 3·3 + 4·4 = 25 = 5·5."],
+["pole czworokąta o przekątnych d₁, d₂ i kącie φ między nimi: P = ½·d₁·d₂·sin φ","R","Uogólnienie wzorów na pole rombu i deltoidu (dla wypukłego czworokąta).","d₁=6, d₂=8, φ=30°: P = ½·48·½ = 12."],
+["czworokąt opisany na okręgu: P = p·r (p – połowa obwodu);   wpisany w okrąg: P = √((p−a)(p−b)(p−c)(p−d))","R","Pole czworokąta opisanego (a+c=b+d) oraz wzór Brahmagupty dla wpisanego (a+c wcale nie musi równać się b+d).","Kwadrat o boku 6 opisany na okręgu r=3: p=12, P=36.  Prostokąt 3×4 (wpisany): p=7, P=√(4·3·4·3)=12."],
+["trapez równoramienny opisany na okręgu: ramię c = (a+b)/2,  wysokość h = √(ab)","R","Z warunku a + b = 2c (czworokąt opisany) i twierdzenia Pitagorasa dla wysokości.","a=9, b=4: c=6,5, h=6, pole = (9+4)/2·6 = 39."],
+["trójkąt równoramienny o ramieniu b i wysokości h opuszczonej na podstawę: R = b²/(2h)",  "P","Promień okręgu opisanego bez liczenia pola i podstawy (z twierdzenia sinusów).","Trójkąt 5, 5, 6: h=4, R = 25/8 = 3,125 (sprawdzenie: abc/(4P) = 150/48 = 3,125)."],
+["wielokąty: suma kątów (n−2)·180°;  kąt wewnętrzny foremnego (n−2)·180°/n;  liczba przekątnych n(n−3)/2","P","Własności n-kąta wypukłego.","n=8: 1080°, kąt 135°, przekątnych 8·5/2 = 20."],
+["n-kąt foremny o promieniu okręgu opisanego R:  P = ½·n·R²·sin(360°/n),   r = R·cos(180°/n);  sześciokąt foremny o boku a: P = 3a²√3/2, R = a","P","Pole składa się z n trójkątów równoramiennych o ramionach R i kącie 360°/n.","Sześciokąt o boku 2: P = 3·4·√3/2 = 6√3 (z drugiego wzoru: ½·6·4·sin60° = 6√3)."],
+["kąty w okręgu: kąt między cięciwami przecinającymi się wewnątrz = ½(α+β) (α, β – łuki), kąt między siecznymi z zewnątrz = ½(α−β)","X","Kąty obliczane z łuków (łuk mierzony w stopniach jak odpowiadający mu kąt środkowy).","Łuki 80° i 100°: kąt między cięciwami = ½(80°+100°) = 90°."],
+["figury podobne w skali k: obwody ·k,  pola ·k²,  objętości ·k³","P","Skala podobieństwa dotyczy długości; pola i objętości zmieniają się odpowiednio z kwadratem i sześcianem.","k = 3: pole 7 → 63, objętość 5 → 135."],
+["miara łukowa:  α[rad] = α[°]·π/180;   wycinek koła: P = ½r²α,   łuk: L = r·α  (α w radianach)","R","Wersja wzorów na wycinek i łuk z miarą łukową (karta CKE podaje wersję ze stopniami).","r=6, α=π/3 (60°): L = 2π, P = ½·36·π/3 = 6π."]
+]],
+["Trygonometria",[
+["tablica wartości dla kątów rozwartych:  sin / cos / tg:  120°: √3/2, −1/2, −√3;  135°: √2/2, −√2/2, −1;  150°: 1/2, −√3/2, −√3/3","P","Wartości wynikają z symetrii względem osi OY: sin(180°−α)=sinα, cos(180°−α)=−cosα, tg(180°−α)=−tgα. Na karcie CKE są wartości do 90°. Przy 90°: sin=1, cos=0, tg nie istnieje; 180°: sin=0, cos=−1, tg=0.","cos 150° = −cos 30° = −√3/2;  tg 135° = −tg 45° = −1."],
+["wzory redukcyjne dla 270° i 360°:  sin(360°−α) = −sin α,  cos(360°−α) = cos α,  sin(270°±α) = −cos α,  cos(270°+α) = sin α,  cos(270°−α) = −sin α","R","Uzupełnienie wzorów z karty CKE (90°±α, 180°±α). Sprawdzaj w ćwiartkach: znak wynika ze znaku funkcji w danej ćwiartce.","sin 330° = sin(360°−30°) = −1/2;  cos 240° = cos(180°+60°) = −1/2."],
+["ctg α = cos α/sin α = 1/tg α;   1 + tg²α = 1/cos²α;   1 + ctg²α = 1/sin²α","X","Dodatkowe tożsamości (kotangens nie jest wymagany wprost). Z pierwszej bez kalkulatora liczysz cos z tg.","tg α = 3/4, α ostry: 1 + 9/16 = 25/16 = 1/cos²α ⇒ cos α = 4/5, sin α = 3/5."],
+["sin(−α) = −sin α,  cos(−α) = cos α,  tg(−α) = −tg α","R","Parzystość i nieparzystość funkcji trygonometrycznych (kąty ujemne, miara łukowa).","sin(−30°) = −1/2;  cos(−60°) = 1/2."],
+["sin²α = (1 − cos 2α)/2,   cos²α = (1 + cos 2α)/2","R","Obniżanie stopnia: potrzebne do wartości dokładnych (np. 15°) i do równań z kwadratami.","cos²15° = (1 + cos30°)/2 = (2+√3)/4 ≈ 0,933."],
+["sin 3α = 3 sin α − 4 sin³α,   cos 3α = 4 cos³α − 3 cos α","R","Funkcje potrojonego kąta (wynikają ze wzorów na sumę kątów i na kąt podwojony).","sin 90° = 3·½ − 4·⅛ = 1 (α=30°)."],
+["a·sin x + b·cos x = √(a²+b²)·sin(x+φ),  gdzie cos φ = a/√(a²+b²), sin φ = b/√(a²+b²)","R","Zamiana sumy sinusa i cosinusa na jeden sinus: ekstrema (od −√(a²+b²) do √(a²+b²)) i równania.","sin x + √3·cos x = 2·sin(x + 60°); największa wartość 2."],
+["sin x = sin a ⇔ x = a + 2kπ lub x = π − a + 2kπ;   cos x = cos a ⇔ x = ±a + 2kπ;   tg x = tg a ⇔ x = a + kπ  (k ∈ ℤ)","R","Zbiory rozwiązań prostych równań trygonometrycznych.","cos x = 1/2 ⇒ x = ±π/3 + 2kπ;  tg x = 1 ⇒ x = π/4 + kπ."],
+["30° = π/6,  45° = π/4,  60° = π/3,  90° = π/2,  180° = π,  360° = 2π","R","Najczęstsze zamiany miary stopniowej na łukową.","150° = 150π/180 = 5π/6."]
+]],
+["Stereometria",[
+["ostrosłup prawidłowy: P_b = ½·O_p·h_s;   h_s² = H² + ρ²   (ρ – promień okręgu wpisanego w podstawę),   krawędź boczna² = H² + R²   (R – promień okręgu opisanego na podstawie)","P","Wysokość ściany bocznej h_s i krawędź boczna z trójkątów prostokątnych w ostrosłupie; kąt nachylenia ściany bocznej do podstawy: tg α = H/ρ.","Podstawa kwadrat o boku 6 (ρ=3), H=4: h_s = 5, P_b = ½·24·5 = 60, tg α = 4/3."],
+["czworościan foremny o krawędzi a: h = a√6/3,  V = a³√2/12,  P_c = a²√3,   R = a√6/4,  r = a√6/12","R","Wszystkie krawędzie równe; R i r – promienie kuli opisanej i wpisanej.","a=6: h = 2√6, V = 216√2/12 = 18√2, P_c = 36√3."],
+["sześcian o krawędzi a: promień kuli opisanej R = a√3/2, wpisanej r = a/2;   walec w kuli: R² = r² + (H/2)²;   stożek w kuli: R = (r² + H²)/(2H)","P","Bryły wpisane w kulę: środek kuli leży na osi bryły.","Walec r=3, H=8: R = 5.  Stożek r=4, H=8: R = (16+64)/16 = 5."],
+["kąt przekątnej sześcianu z podstawą: sin α = 1/√3 (≈ 35,3°);  z krawędzią: cos α = 1/√3","P","Typowy kąt w zadaniach ze stereometrii (przekątna a√3, przekątna podstawy a√2).","a=4: przekątna 4√3, sin α = 4/(4√3) = √3/3."],
+["stożek: l = √(r² + H²);   po rozwinięciu powierzchni bocznej: wycinek koła o promieniu l i kącie α = 360°·r/l","P","Kąt wycinka i promień stożka z rozwinięcia.","r=3, l=5: α = 360°·3/5 = 216°;  H = 4."],
+["stożek ścięty (R, r – promienie podstaw): V = (πH/3)(R² + Rr + r²),  P_b = πl(R + r),  l² = H² + (R − r)²","X","Obliczenia dla bryły powstałej przez odcięcie wierzchołka stożka.","R=4, r=1, H=4: V = (4π/3)·21 = 28π;  l = 5, P_b = 25π."],
+["ostrosłup ścięty (pola podstaw P₁, P₂): V = (H/3)(P₁ + √(P₁P₂) + P₂)","X","Objętość ostrosłupa ściętego (podstawy podobne).","Kwadraty o bokach 4 i 2, H=3: V = (3/3)(16 + 8 + 4) = 28."],
+["kula (promień R), wycinek kulisty o wysokości czaszy h: V = (2/3)πR²h;   czasza: P = 2πRh;   odcinek kulisty: V = πh²(3R − h)/3","X","Czasza to część powierzchni kuli odcięta płaszczyzną, h – jej wysokość (0 < h ≤ 2R). Wzory poza kartą CKE i raczej poza zakresem egzaminu.","R=3, h=1: czasza 6π, wycinek kulisty 2π, odcinek kulisty 8π/3."]
+]],
+["Statystyka, prawdopodobieństwo, kombinatoryka",[
+["wartość oczekiwana E(X) = x₁p₁ + x₂p₂ + … + xₙpₙ  (p₁ + … + pₙ = 1)","P","Średnia wygrana w grze lub loterii; wygrana może być ujemna (strata). Gra jest „uczciwa”, gdy E(zysku) = 0. Wzoru nie ma na karcie CKE, a podstawa programowa go wymaga.","Gra: 10 zł z prawdopodobieństwem 1/5, w przeciwnym razie −2 zł: E = 10·0,2 + (−2)·0,8 = 0,4 zł.  Kostka: E = (1+…+6)/6 = 3,5."],
+["wariancja dla danych z licznościami nᵢ: σ² = Σ nᵢ(xᵢ − x̄)²/Σ nᵢ = (Σ nᵢxᵢ²)/(Σ nᵢ) − x̄²","P","Wariancja z tabeli częstości (karta CKE podaje wersję dla pojedynczych liczb); σ = √σ².","Dane 2, 4, 4, 4, 5, 5, 7, 9: x̄=5, średnia kwadratów 232/8 = 29, σ² = 29 − 25 = 4, σ = 2."],
+["zdarzenia niezależne: P(A∩B) = P(A)·P(B),  równoważnie P(A|B) = P(A)","P","Wzór mnożenia dla niezależnych zdarzeń (np. kolejne rzuty). Nie zakładaj niezależności bez uzasadnienia (losowanie bez zwracania zwykle jej nie spełnia).","P(A)=0,3, P(B)=0,5 ⇒ P(A∩B) = 0,15."],
+["P(A∖B) = P(A) − P(A∩B);   prawa de Morgana: (A∪B)′ = A′∩B′,  P(A′∩B′) = 1 − P(A∪B)","P","Przekształcanie zdarzeń: „A, ale nie B” i „ani A, ani B”.","P(A)=0,5, P(B)=0,4, P(A∩B)=0,2: P(A∪B)=0,7, P(A′∩B′)=0,3, P(A∖B)=0,3."],
+["włączeń i wyłączeń dla trzech zdarzeń:  P(A∪B∪C) = P(A)+P(B)+P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)","P","Prawdopodobieństwo (lub liczność) sumy trzech zbiorów; analogicznie dla liczności |A∪B∪C|.","Liczby od 1 do 100 podzielne przez 2, 3 lub 5: 50+33+20 − 16−10−6 + 3 = 74."],
+["rozkład dwumianowy (n prób, sukces z prawdopodobieństwem p, q = 1−p): E = np,  σ² = npq;   P(co najmniej 1 sukces) = 1 − qⁿ","R","Średnia liczba sukcesów i rozrzut w schemacie Bernoulliego (wzór na P(k sukcesów) jest na karcie CKE).","10 rzutów monetą: E = 5, σ² = 2,5.  3 rzuty kostką, co najmniej jedna szóstka: 1 − (5/6)³ = 91/216."],
+["liczba podzbiorów n-elementowego zbioru 2ⁿ, k-elementowych C(n,k);   Σ_{k=0..n} C(n,k) = 2ⁿ,   Σ (−1)ᵏ C(n,k) = 0;   wyraz rozwinięcia (a+b)ⁿ: T_(k+1) = C(n,k)·aⁿ⁻ᵏ·bᵏ","R","Wnioski ze wzoru dwumianowego Newtona (podstaw a=b=1 oraz a=1, b=−1) i wzór na wyraz ogólny.","(x+2)⁵: współczynnik przy x³ to C(5,2)·2² = 40;  n=5: suma C(5,k) = 32."],
+["permutacje z powtórzeniami: n!/(k₁!·k₂!·…·kₘ!)  (k₁+…+kₘ = n)","R","Liczba różnych ustawień elementów, z których część jest nierozróżnialna (anagramy).","Słowo MATEMATYKA (10 liter: M×2, A×3, T×2, E, Y, K): 10!/(2!·3!·2!) = 3628800/24 = 151200."],
+["liczba rozwiązań x₁ + … + x_k = n w liczbach całkowitych nieujemnych: C(n+k−1, k−1)","X","Rozkładanie n jednakowych elementów do k pudełek („gwiazdki i kreski”).","x + y + z = 5: C(7,2) = 21."]
+]],
+["Pochodne i granice",[
+["(ln x)′ = 1/x  (x>0),   (log_a x)′ = 1/(x·ln a),   (aˣ)′ = aˣ·ln a,   (ctg x)′ = −1/sin²x","R","Pochodne spoza karty CKE (na karcie: potęga, √x, a/x, sin, cos, tg, eˣ). Tych wzorów trzeba się nauczyć lub wyprowadzić.","f(x)=ln x: f′(2) = 1/2;  (3ˣ)′ w x=0 wynosi ln 3."],
+["(1/f)′ = −f′/f²;   (fⁿ)′ = n·fⁿ⁻¹·f′",  "R","Szczególne przypadki pochodnej ilorazu i funkcji złożonej (obie reguły są na karcie CKE).","[(x²+1)³]′ = 3(x²+1)²·2x = 6x(x²+1)²; w x=1: 6·4 = 24."],
+["lim_{x→0} sin x / x = 1;   lim (1 + 1/n)ⁿ = e;   lim (1 + k/n)ⁿ = e^k;   lim qⁿ = 0 dla |q| < 1;   lim ⁿ√a = 1 (a>0);   lim ⁿ√n = 1","R","Granice podstawowe (poza wymaganiami wprost, ale spotykane w zadaniach i pomocne przy szukaniu granic).","lim (1 + 2/n)ⁿ = e²;  lim (2/3)ⁿ = 0."]
+]]
+];
+const WZD_ON_CARD=["wysokość w trójkącie prostokątnym h = ab/c oraz h² = |AD|·|DB|, promienie okręgów r = (a+b−c)/2, R = c/2","pole trójkąta równobocznego a²√3/4, wysokość a√3/2, r = h/3, R = 2h/3","wzór Herona, P = p·r, P = abc/(4R)","pole koła, wycinka koła i długość łuku (kąt w stopniach)","twierdzenie Talesa, twierdzenie o odcinkach stycznych oraz o siecznej i stycznej, kąt między styczną a cięciwą","czworokąty wpisane w okrąg i opisane na okręgu (warunki), pola trapezu, równoległoboku, rombu, deltoidu","objętości i pola brył obrotowych (walec, stożek, kula) i ostrosłupa","wzory na sumę i różnicę sinusów i cosinusów, sin 2α, cos 2α, sumy i różnice kątów, wartości dla kątów 0°–90° i tablica","a³+b³, aⁿ−bⁿ, (a±b)ⁿ (wzór dwumianowy), zmiana podstawy logarytmu i logarytm potęgi","nierówność między średnimi (kwadratowa ≥ arytmetyczna ≥ geometryczna), nierówność trójkąta |x+y| ≤ |x|+|y|, własności wartości bezwzględnej","wzór na pole trójkąta ze współrzędnych (wyznacznik) i środek ciężkości","pochodna funkcji złożonej, pochodne xʳ, 1/x, √x, wariancja jako „średnia kwadratów minus kwadrat średniej”","prawdopodobieństwo całkowite i wzór Bayesa, C(n,k) = C(n,n−k), C(n,k)+C(n,k+1) = C(n+1,k+1)"];
+const wzdEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function renderWzd(){
+ const f=(document.getElementById("wzdlv")||{}).value||"all";
+ let h=`<div class="card"><p><b>Uwaga: wzorów z tej zakładki nie ma w oficjalnej karcie CKE.</b> Na egzaminie trzeba je pamiętać albo umieć wyprowadzić (przy zadaniach otwartych wystarczy krótkie uzasadnienie). Poziom: <b>P</b> – podstawa (i rozszerzenie), <b>R</b> – rozszerzenie, <b>X</b> – rozszerzenie, wiedza pomocnicza, niewymagana wprost przez podstawę programową.</p>
+ <div class="flt"><label>Pokaż: <select id="wzdlv" onchange="renderWzd()"><option value="all"${f==="all"?" selected":""}>wszystko</option><option value="P"${f==="P"?" selected":""}>podstawa (P)</option><option value="R"${f==="R"?" selected":""}>rozszerzenie (R, X)</option></select></label></div></div>`;
+ let n=0;
+ WZD.forEach(g=>{const it=g[1].filter(w=>f==="all"||(f==="P"?w[1]==="P":w[1]!=="P"));if(!it.length)return;
+  h+=`<div class="card"><h3>${wzdEsc(g[0])}</h3>`+it.map(w=>{n++;return `<div class="wzr"><span class="f">${wzdEsc(w[0])}</span><span class="tag ${w[1]==="P"?"":"rtag"}">${w[1]==="P"?"Podstawa":w[1]==="R"?"Rozszerzenie":"Rozszerzenie (pomocnicze)"}</span><div class="ex">${wzdEsc(w[2])}</div><div class="ex"><b>Przykład.</b> ${wzdEsc(w[3])}</div><div class="mut">Nie ma w karcie CKE: na egzaminie trzeba umieć wyprowadzić lub pamiętać.</div></div>`}).join("")+`</div>`});
+ h+=`<div class="card"><h3>Z listy „przydatnych wzorów”, które jednak są w karcie CKE</h3><p class="mut">Te wzory znajdziesz w oficjalnej karcie (szczegóły w zakładce „Karta wzorów CKE”, sekcje „Z karty CKE”):</p><ul>${WZD_ON_CARD.map(x=>`<li>${wzdEsc(x)}</li>`).join("")}</ul></div>`;
+ document.getElementById("wzd").innerHTML=h}
+function setWz(k){document.getElementById("wzb1").classList.toggle("on",k===1);document.getElementById("wzb2").classList.toggle("on",k===2);document.getElementById("wz").style.display=k===1?"":"none";document.getElementById("wzd").style.display=k===2?"":"none";if(k===2)renderWzd()}

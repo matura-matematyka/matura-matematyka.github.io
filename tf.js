@@ -278,7 +278,7 @@ function renderTF(keepScroll){
       let cls="",why="";
       if(d){const ok=a===s[1];cls=ok?"good":"badr";why=`<div class="why">${a===undefined?"Brak odpowiedzi. ":""}Prawidłowo: <b>${s[1]?"P":"F"}</b>. ${s[2]}</div>`}
       return `<div class="st ${cls}"><div class="stt">${j+1}. ${s[0]}</div><div class="pf"><button class="${a===true?"sel":""}" ${d?"disabled":""} onclick="pick(${i},${j},true)">P</button><button class="${a===false?"sel":""}" ${d?"disabled":""} onclick="pick(${i},${j},false)">F</button></div>${why}</div>`}).join("");
-    return `<div class="card"><h3>Zadanie ${i+1}</h3><p>${t.c}</p>${rows}${D[i]?"":`<button class="act" onclick="checkTF(${i})">Sprawdź</button>`}</div>`}).join("");
+    return `<div class="card"><h3>Zadanie ${i+1}</h3><p>${t.c}</p>${t.fig||""}${rows}${D[i]?"":`<button class="act" onclick="checkTF(${i})">Sprawdź</button>`}</div>`}).join("");
   if(keepScroll)window.scrollTo(0,y);
   sumTF();
 }
