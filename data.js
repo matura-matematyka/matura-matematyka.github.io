@@ -214,7 +214,7 @@ document.getElementById("wz").innerHTML=WZ.map(g=>`<div class="card"><h3>${g[0]}
 
 let lvl="p";
 function renderPew(){
-  document.getElementById("pew").innerHTML=PEW[lvl].map((p,i)=>`<div class="card"><h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p><button class="act" onclick="this.nextElementSibling.classList.toggle('show')">Pokaż rozwiązanie</button><div class="sol">${p[2]}</div></div>`).join("");
+  document.getElementById("pew").innerHTML=PEW[lvl].map((p,i)=>`<div class="card"><h3><span class="num">${i+1}</span>${p[0]} ${typeof topicOf==="function"?`<span class="tag">${topicOf(p)}</span>`:""}</h3><p>${p[1]}</p><button class="act" onclick="this.nextElementSibling.classList.toggle('show')">Pokaż rozwiązanie</button><div class="sol">${p[2]}</div></div>`).join("");
   document.getElementById("lp").classList.toggle("on",lvl==="p");
   document.getElementById("lr").classList.toggle("on",lvl==="r");
 }

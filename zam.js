@@ -34,7 +34,7 @@ function renderZ(keep){
  document.getElementById("zl").innerHTML=vis.map(({it,i})=>{const a=S.ans[i],d=S.chk[i];
   const opts=it.o.map((t,j)=>{let c="opt";if(a===j)c+=" sel";if(d){if(j===it.c)c+=" ok";else if(a===j)c+=" bad"}return `<button class="${c}" ${d?"disabled":""} onclick="zPick(${i},${j})"><b>${LET[j]}.</b> ${t}</button>`}).join("");
   const exp=d?`<div class="sol show${a===it.c?"":" wrongsol"}"><div><b>${a===it.c?'<span class="ok">✔ Dobrze.</span>':'<span class="bad">✘ Błąd.'+"</span>"}</b> Poprawna odpowiedź: <b>${LET[it.c]}. ${it.o[it.c]}</b></div><ol class="steps">${it.s.map(s=>`<li>${s}</li>`).join("")}</ol></div>`:`<button class="act" onclick="zCheck(${i})" ${a===undefined?"disabled":""}>Sprawdź</button>`;
-  return `<div class="card"><h3>${i+1}. <span class="tag">${it.t}</span></h3><p>${it.q}</p><div class="opts">${opts}</div>${exp}</div>`}).join("")||'<div class="card">Brak wyników.</div>';
+  return `<div class="card"><h3><span class="num">${i+1}</span><span class="tag">${it.t}</span></h3><p>${it.q}</p><div class="opts">${opts}</div>${exp}</div>`}).join("")||'<div class="card">Brak wyników.</div>';
  document.getElementById("zmore").style.display=all.length>vis.length?"block":"none";
  let n=0,ok=0,ch=0;ZL().forEach((it,i)=>{if(S.ans[i]!==undefined)n++;if(S.chk[i]){ch++;if(S.ans[i]===it.c)ok++}});
  document.getElementById("zsum").innerHTML=`Zadań: <b>${ZL().length}</b> (po filtrze: ${all.length}). Z odpowiedzią: <b>${n}</b>. Sprawdzone: <b>${ch}</b>, poprawne: <b>${ok}</b>${ch?` (${Math.round(100*ok/ch)}%)`:""}.`;

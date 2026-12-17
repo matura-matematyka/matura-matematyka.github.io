@@ -22,7 +22,7 @@ function renderO(keep){
  const all=OL().map((it,i)=>({it,i})).filter(o=>(!t||o.it.t===t)&&(!q||strip(o.it.q+" "+o.it.s.join(" ")).includes(q))),vis=all.slice(0,olim);
  document.getElementById("ol").innerHTML=vis.map(({it,i})=>{const op=OSt[olvl].open[i];
   const sol=op?`<div class="sol show"><b>Rozwiązanie krok po kroku</b><ol class="steps">${it.s.map(s=>`<li>${s}</li>`).join("")}</ol><div class="fin"><b>Odpowiedź:</b> ${it.a}</div><div class="scheme"><b>Schemat punktowania (${it.pts} pkt)</b><table>${it.sc.map(x=>`<tr><td class="pt">${x[0]} pkt</td><td>${x[1]}</td></tr>`).join("")}</table></div></div>`:"";
-  return `<div class="card"><h3>${i+1}. <span class="tag">${it.t}</span> <span class="tag pts">${it.pts} pkt</span></h3><p>${it.q}</p><button class="act" onclick="oToggle(${i})">${op?"Ukryj rozwiązanie":"Pokaż rozwiązanie"}</button>${sol}</div>`}).join("")||'<div class="card">Brak wyników.</div>';
+  return `<div class="card"><h3><span class="num">${i+1}</span><span class="tag">${it.t}</span> <span class="tag pts">${it.pts} pkt</span></h3><p>${it.q}</p><button class="act" onclick="oToggle(${i})">${op?"Ukryj rozwiązanie":"Pokaż rozwiązanie"}</button>${sol}</div>`}).join("")||'<div class="card">Brak wyników.</div>';
  document.getElementById("omore").style.display=all.length>vis.length?"block":"none";
  document.getElementById("ocount").textContent=`Zadań: ${OL().length} (po filtrze: ${all.length}). Łączna punktacja w puli: ${OL().reduce((x,y)=>x+y.pts,0)} pkt.`;
  if(keep)window.scrollTo(0,y)}

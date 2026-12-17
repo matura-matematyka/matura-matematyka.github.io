@@ -121,3 +121,7 @@ Dodano bibliotekę `draw.js` (osie, wykresy, wielokąty, okręgi, bryły aksonom
 * Wszystkie nowe generatory zawierają `check()` (kontrola rachunkowa wyniku), a pełny przegląd 400 losowań dla **każdego** generatora (zamkniętego i otwartego, obu poziomów) przeszedł bez błędów, bez tekstów „NaN/undefined” i z poprawnymi opcjami odpowiedzi.
 * Statyczne treści (Pewniaki, wzory, przykłady w Dodatkowych wzorach) zostały przeliczone ręcznie.
 * Test całej aplikacji w headless Edge: wszystkie zakładki, oba poziomy, 20 wersji sprawdzianu na poziom, wszystkie Powtórki – brak błędów JS.
+
+## 8. Wygląd i dostępność (Etap D)
+
+Strona dostała nowy układ: boczna nawigacja z grupami (Nauka, Ćwiczenia, Sprawdziany, Materiały), ekran startowy z kafelkami skrótów i wyborem poziomu (zapamiętywanym w `localStorage` i wspólnym dla wszystkich zakładek), liczniki i paski postępu, numerowane karty zadań z tagami tematów, numerowane kroki rozwiązań, ciemny motyw domyślnie i opcjonalny jasny. Na telefonie nawigacja jest wysuwanym menu z dolnym paskiem skrótów, a cele dotykowe mają co najmniej 44 px. Zachowano wszystkie zakładki, funkcje i dane. Dostępność: link „Przejdź do treści”, widoczny `focus-visible`, atrybuty `aria-pressed`/`aria-current`/`aria-live`, kontrast tekstu co najmniej WCAG AA w obu motywach oraz `prefers-reduced-motion`.
