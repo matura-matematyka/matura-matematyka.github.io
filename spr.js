@@ -1,14 +1,16 @@
-/* Sprawdziany: 20 wersji na poziom, nowe zadania generowane deterministycznie dla każdej wersji. */
-const NV=20,SPKEY="matura_spr_v1",MINS={p:180,r:180};
+/* Sprawdziany: 24 wersje na poziom (21–24: tematyczne – wartość bezwzględna, dowody, przekroje, mieszana), nowe zadania generowane deterministycznie dla każdej wersji. */
+const NV=24,SPKEY="matura_spr_v1",MINS={p:180,r:180};
 function shufIdx(n,seed){seedR(seed);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(_R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const THEME={21:["abs"],22:["dow"],23:["prz"],24:["abs","dow","prz"]};
+function themed(arr,list,v,n,seed){if(!THEME[v])return list.slice(0,n);const nm=THEME[v].map(k=>TOP[k]),pr=shufIdx(arr.length,seed+v).filter(i=>nm.includes(arr[i].t));return pr.concat(list.filter(i=>!pr.includes(i))).slice(0,n)}
 function buildVersion(L,v){
  const V={L,v,tf:[],cl:[],op:[]};
  if(L==="p"){
   V.tf=shufIdx(TF.p.length,7000+v*13).slice(0,3).map(i=>({i,t:TF.p[i]}));
-  const ti=shufIdx(CT.p.length,8000+v*17).slice(0,8);seedR(60000+v);const pos=[...blockPerm(),...blockPerm()];
+  const ti=themed(CT.p,shufIdx(CT.p.length,8000+v*17),v,8,8100);seedR(60000+v);const pos=[...blockPerm(),...blockPerm()];
   V.cl=ti.map((t,k)=>{seedR(50000+v*977+k*31);const it=CT.p[t].f();it.t=CT.p[t].t;it.c=pos[k];it.o=mkOpts(it,it.c);return it});
  }
- const OTL=OT[L],oi=shufIdx(OTL.length,(L==="p"?9000:9500)+v*19).slice(0,L==="p"?4:5);
+ const OTL=OT[L],oi=themed(OTL,shufIdx(OTL.length,(L==="p"?9000:9500)+v*19),v,L==="p"?4:5,9700);
  V.op=oi.map((t,k)=>{let it=null,tr=0;while(!it&&tr<10){seedR(70000+v*911+k*29+tr*7+(L==="r"?333:0));try{it=OTL[t].f()}catch(e){tr++}}it.t=OTL[t].t;it.pts=it.sc.reduce((x,y)=>x+y[0],0);return it});
  V.max=V.tf.length+V.cl.length+V.op.reduce((x,y)=>x+y.pts,0);
  V.sig=V.tf.map(x=>"T"+x.i).join("")+V.cl.map(x=>x.q).join("|")+V.op.map(x=>x.q).join("|");

@@ -48,22 +48,22 @@ Skróty miejsc na stronie: *Karta* = Karta wzorów, *Dod.* = Dodatkowe wzory, *P
 | | funkcja liniowa i kwadratowa (postacie, współczynniki, największa/najmniejsza wartość w przedziale) | P | Karta, Pow., Zam., Otw., Pew. | OK |
 | | przekształcenia wykresów f(x−a), f(x)+b, −f(x), f(−x) | P | Zam. (nowe), Pew. „Przesunięcie wykresu”, Pow. „Funkcje” | OK (nowe zadania) |
 | | odwrotna proporcjonalność, funkcje wykładnicza i logarytmiczna | P | Zam. (nowe), Pew., Otw. | OK (nowe) |
-| | |f(x)|, złożenia funkcji, dowód monotoniczności | R | Pow. „Funkcje” (opis) | część: brak osobnych zadań (świadomie pominięte) |
+| | |f(x)|, złożenia funkcji, dowód monotoniczności | R | Pow. „Wartość bezwzględna i przekształcenia wykresów”, Otw., Zam., Pew., Spr. 21/24 | **OK (nowe)**: 24 zadania otwarte i 12 zamkniętych na poziom (|f(x)|, f(|x|), symetrie, przesunięcia, liczba rozwiązań |f(x)|=m, równania i nierówności graficznie i algebraicznie); złożenia funkcji i dowód monotoniczności – nadal tylko opis |
 | VI Ciągi | wzór ogólny, rekurencja, monotoniczność, ciąg arytmetyczny i geometryczny, sumy | P | Zam., Otw., Pew., Karta | OK (nowe: rekurencja i monotoniczność) |
 | | granice ciągów, szeregi geometryczne | R | Zam., Otw., Pew., Pow. „Granice” | OK |
 | VII Trygonometria | sin, cos, tg dla 0°–180°, wartości 30°/45°/60°, tablice, sin²+cos²=1, tg=sin/cos | P | Karta, Dod. (tablica kątów rozwartych), Zam. (nowe), Pew. | OK (nowe) |
 | | twierdzenia sinusów i cosinusów, pole ½ab·sinγ, rozwiązywanie trójkątów | P | Karta, Zam. (nowe zadania na podstawie), Pew. | OK (oznaczenie poprawione z R na P) |
 | | miara łukowa, wykresy, okresowość, wzory redukcyjne, sumy/różnice kątów, kąt podwojony, równania i nierówności | R | Zam. (nowe: miara łukowa), Otw., Pew., Karta, Dod. | OK |
 | VIII Planimetria | kąty wpisane i środkowe, Tales i odwrotne, dwusieczna, styczna–cięciwa, podobieństwo, pola figur podobnych | P | Zam., Otw., Pew., Pow. | OK (nowe: dwusieczna, styczna–cięciwa) |
-| | punkty szczególne trójkąta, wielokąty foremne, czworokąty (kąty, przekątne), dowody geometryczne | P | Pow. „Planimetria” (nowe punkty), Dod. | część: dowody geometryczne tylko w opisie |
+| | punkty szczególne trójkąta, wielokąty foremne, czworokąty (kąty, przekątne), dowody geometryczne | P | Pow. „Planimetria”, Pow. „Dowody geometryczne”, Otw., Pew., Spr. 22/24 | **OK (nowe)**: 12 dowodów (P) + 12 dowodów (R), z rysunkiem, rozwiązaniem i schematem 3–4 pkt |
 | | czworokąty wpisane w okrąg i opisane na okręgu | R | Karta „Z karty CKE”, Pow. (R), Dod. | OK (nowe) |
 | IX Geometria analityczna | proste (postać kierunkowa i ogólna), równoległość, prostopadłość, punkt przecięcia | P | Zam. (nowe), Pew., Otw. | OK (nowe zadania) |
 | | odległość punktów, środek odcinka, równanie okręgu (x−a)²+(y−b)²=r², odległość punktu od prostej, styczna | P | Zam. (nowe: równanie okręgu), Otw., Pew., Dod. | OK |
 | | punkty wspólne prostej z okręgiem i z parabolą | P | Otw. (okrąg), Pew. | część: parabola – tylko w opisie |
 | | symetrie osiowa (osie) i środkowa (początek) | P | Zam. (nowe), Pew. (nowe) | OK (nowe) |
 | | okrąg w postaci ogólnej, dwa okręgi, wektory | R | Zam., Pew. (nowe: wektory, dwa okręgi), Karta | OK |
-| X Stereometria | kąty w bryłach (prosta–płaszczyzna, dwuścienny), przekroje prostopadłościanu, objętości i pola, bryły podobne | P | Zam., Otw. (nowe: kąt nachylenia ściany), Pew., Pow. | OK |
-| | twierdzenie o trzech prostych prostopadłych, przekroje sześcianu i ostrosłupów | R | Karta, Pow. (nowe), Dod. | część: tylko opis, bez zadań |
+| X Stereometria | kąty w bryłach (prosta–płaszczyzna, dwuścienny), przekroje prostopadłościanu, objętości i pola, bryły podobne | P | Zam., Otw. (nowe: kąt nachylenia ściany), Pew., Pow. | OK (nowe: 12 przekrojów brył na podstawie – prostopadłościan, sześcian, graniastosłupy, ostrosłupy, walec, stożek, kula) |
+| | twierdzenie o trzech prostych prostopadłych, przekroje sześcianu i ostrosłupów | R | Pow. „Przekroje brył”, Otw., Zam., Pew., Spr. 23/24 | **OK (nowe)**: 12 przekrojów (R) z rysunkiem i schematem punktowania (sześcian: sześciokąt foremny, romb, trójkąty; ostrosłup: trapez; walec pod kątem; stożek; kula wpisana) |
 | XI Kombinatoryka | reguły mnożenia i dodawania (także łącznie) | P | Zam. (nowe), Pew. (nowe) | OK (nowe) |
 | | permutacje, kombinacje, wariacje, symbol Newtona | R | Zam. („kombinacje” przeniesione z P do R), Pew., Karta, Dod. | OK (poziom poprawiony) |
 | XII Rachunek prawdopodobieństwa i statystyka | model klasyczny, drzewa, zdarzenie przeciwne, suma zdarzeń | P | Zam., Otw., P/F, Pew. | OK |
@@ -108,7 +108,7 @@ Z listy zaproponowanej przez właściciela **kilka pozycji jest jednak na karcie
 
 1. **Sprawdziany są krótsze niż arkusz CKE** (podstawa: 3 zadania P/F + 8 zamkniętych + 4 otwarte; rozszerzenie: 5 otwartych). Powód: zadania ćwiczeniowe do samodzielnej pracy. Limit czasu skalowany jest do liczby punktów (3,6 min/pkt), a zadania otwarte mają cząstkowy schemat punktowy (kolejne kroki rozwiązania) wzorowany na zasadach oceniania CKE.
 2. **Zadania Prawda/Fałsz** na stronie nie są typowe dla zadań zamkniętych CKE w pełni (CKE ma „prawda/fałsz” w wiązkach); ich styl odpowiada wzorcom z Informatora.
-3. **Nieobjęte zadaniami**: |f(x)| i złożenia funkcji, dowody geometryczne, punkty wspólne prostej i paraboli, przekroje sześcianu/ostrosłupów (są tylko w opisach Powtórek lub Dod.). Powód: wymagają rysunków przestrzennych/rozbudowanych dowodów, których automatyczne generowanie z gwarancją poprawności jest niewspółmierne do zysku; pozostają kandydatami do kolejnej iteracji.
+3. **Wciąż nieobjęte zadaniami**: złożenia funkcji, dowód monotoniczności funkcji oraz punkty wspólne prostej i paraboli (są w opisach Powtórek). Luki z poprzedniego audytu – |f(x)| i przekształcenia wykresów, dowody geometryczne oraz przekroje brył – zostały zamknięte: po 12 zadań (podstawa) i 12 (rozszerzenie) w każdej z trzech kategorii (dowody: 12 + 12 w osobnych szablonach), z rysunkami liczonymi z danych (przekroje wielościanów wyznaczane z równania płaszczyzny), pełnym rozwiązaniem i schematem punktowania. Na podstawie zadania o wartości bezwzględnej dotyczą wykresów typu |x−a|+b, |kx+m|, odczytu z rysunku i równań/nierówności; szkicowanie ogólnego |f(x)| i f(|x|) dla funkcji kwadratowej, wykładniczej i wymiernej jest na rozszerzeniu zgodnie z podstawą programową.
 4. **Rozszerzenie zawiera całą podstawę** (zgodnie z podstawą programową), dlatego niektóre zadania podstawowe występują także w zadaniach poziomu rozszerzonego i odwrotnie tylko tam, gdzie wymaganie jest podstawowe, ale zadanie jest trudniejsze (np. wariancja w CT „r”).
 5. Wzory „pomocnicze” (ctg, Ptolemeusz, stożek ścięty, wycinek kulisty) oznaczono jako niewymagane wprost – są poza podstawą programową, ale pomagają w zadaniach.
 
@@ -120,7 +120,8 @@ Dodano bibliotekę `draw.js` (osie, wykresy, wielokąty, okręgi, bryły aksonom
 
 * Wszystkie nowe generatory zawierają `check()` (kontrola rachunkowa wyniku), a pełny przegląd 400 losowań dla **każdego** generatora (zamkniętego i otwartego, obu poziomów) przeszedł bez błędów, bez tekstów „NaN/undefined” i z poprawnymi opcjami odpowiedzi.
 * Statyczne treści (Pewniaki, wzory, przykłady w Dodatkowych wzorach) zostały przeliczone ręcznie.
-* Test całej aplikacji w headless Edge: wszystkie zakładki, oba poziomy, 20 wersji sprawdzianu na poziom, wszystkie Powtórki – brak błędów JS.
+* Test całej aplikacji w headless Edge: wszystkie zakładki, oba poziomy, 24 wersje sprawdzianu (21–24 tematyczne: wartość bezwzględna, dowody, przekroje, mieszana) na poziom, wszystkie Powtórki – brak błędów JS.
+* Nowe kategorie (wartość bezwzględna, dowody, przekroje): szablony `gabs.js`, `gdow.js`, `gprz.js` (+ `g5lib.js`). Każdy generator ma kontrole `check()` (liczba rozwiązań policzona numerycznie na siatce, równości kątów i odcinków, pole przekroju z iloczynów wektorowych porównane ze wzorem), audyt 60 losowań na szablon (obie poziomy, otwarte i zamknięte) bez błędów, przegląd wizualny rysunków w headless Edge, test kliknięć wszystkich zakładek i Powtórek na obu poziomach (0 błędów JS).
 
 ## 8. Wygląd i dostępność (Etap D)
 

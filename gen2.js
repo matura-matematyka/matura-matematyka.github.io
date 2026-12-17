@@ -66,7 +66,7 @@ addO("r","kw",()=>{const s=ri(2,6);return{q:`Wyznacz wszystkie wartości paramet
 /* ---------- BUDOWA PULI OTWARTYCH ---------- */
 function openFromClosed(it){return{t:it.t,q:it.q.replace(/ jest równa$| jest równy$| wynosi$| jest$| to$| są liczby$/,"")+(/[?.:]$/.test(it.q)?"":""),s:[...it.s,`Odpowiedź: ${fm(it.a)}.`],a:fm(it.a),sc:[[1,"Poprawna metoda rozwiązania."],[1,"Poprawny wynik końcowy."]],fromClosed:true}}
 function buildOpen(L,per,extra){
- const lists=[];OT[L].forEach((tpl,ti)=>{const seen=new Set(),arr=[];for(let sd=1;arr.length<per&&sd<120;sd++){seedR(ti*2003+sd*97+(L==="r"?900007:11));let it;try{it=tpl.f()}catch(e){console.error("OT "+tpl.t,e.message);continue}if(seen.has(it.q))continue;seen.add(it.q);it.t=tpl.t;arr.push(it)}lists.push(arr)});
+ const lists=[];OT[L].forEach((tpl,ti)=>{const seen=new Set(),arr=[];for(let sd=1;arr.length<(tpl.per||per)&&sd<120;sd++){seedR(ti*2003+sd*97+(L==="r"?900007:11));let it;try{it=tpl.f()}catch(e){console.error("OT "+tpl.t,e.message);continue}if(seen.has(it.q))continue;seen.add(it.q);it.t=tpl.t;arr.push(it)}lists.push(arr)});
  const out=[];for(let r=0;r<per;r++)lists.forEach(l=>{if(l[r])out.push(l[r])});
  const seenQ=new Set(out.map(x=>x.q));
  CT[L].forEach((tpl,ti)=>{for(let e=0;e<extra;e++){seedR(ti*4001+e*53+(L==="r"?600011:5));let it;try{it=tpl.f()}catch(er){continue}it.t=tpl.t;const o=openFromClosed(it);o.q=`${o.q}. Podaj wynik i zapisz obliczenia.`.replace(/\.\. /,". ").replace(/:\. /,": ");if(seenQ.has(o.q))continue;seenQ.add(o.q);out.push(o)}});

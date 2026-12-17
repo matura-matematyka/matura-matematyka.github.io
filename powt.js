@@ -103,6 +103,34 @@ const PW=[
  ws:["Dziel licznik i mianownik przez najwyższą potęgę.","Przy różnicy pierwiastków mnóż przez sprzężenie."]}
 ];
 
+/* nowe działy: wartość bezwzględna i przekształcenia wykresów, dowody geometryczne, przekroje brył */
+{const at=PW.findIndex(s=>s.id==="ster")+1;
+PW.splice(at,0,
+{id:"abs",t:TOP.abs,lv:"pr",tp:"abs",
+ def:["Wykres y = |f(x)|: część wykresu nad osią OX zostaje, część pod osią odbijamy symetrycznie względem osi OX. Wartości są zawsze ≥ 0.","Wykres y = f(|x|): część dla x ≥ 0 zostaje, a jej odbicie względem osi OY zastępuje część dla x < 0 (wykres jest symetryczny względem OY).","Wykres y = −f(x) to odbicie względem osi OX, y = f(−x) – względem osi OY, y = f(x − a) + b – przesunięcie o wektor [a, b].","|x − a| to odległość liczby x od a na osi liczbowej; |x − a| = c ma dwa rozwiązania a ± c (dla c > 0)."],
+ wz:["|x| = x dla x ≥ 0, |x| = −x dla x < 0","|x − a| < c ⇔ a − c < x < a + c,  |x − a| > c ⇔ x < a − c lub x > a + c","liczba rozwiązań |f(x)| = m: odczytaj, ile razy prosta y = m przecina wykres y = |f(x)|","y = |x − a| + b ma wierzchołek (a, b) i ramiona o nachyleniu ±1"],
+ bl:["Odbicie całego wykresu zamiast tylko części pod osią OX.","Przy |x − a| = c pomijanie jednego z dwóch rozwiązań albo brak sprawdzenia warunku c ≥ 0 (dla c < 0 brak rozwiązań).","Przesunięcie w złym kierunku: wykres f(x − 3) jest przesunięty w prawo, nie w lewo."],
+ ws:["Zawsze zrób szkic wykresu: liczba rozwiązań równania z parametrem to liczba punktów przecięcia z poziomą prostą y = m.","Równanie z wartością bezwzględną możesz rozwiązać na dwa sposoby: wykresem i algebraicznie (przedziałami) – sprawdź wynik drugą metodą.","Przy nierównościach zapisz odpowiedź w postaci przedziału."],
+ r:["Przekształcenia złożone: ||x − a| − b|, |f(x)| − c, |x − a| + |x − b| (funkcja kawałkami liniowa, minimum na odcinku [a, b]).","|f(x)| = m dla funkcji kwadratowej, wykładniczej i homograficznej: policz rozwiązania w zależności od m na szkicu.","Nierówność |f(x)| ≤ g(x) ⇔ −g(x) ≤ f(x) ≤ g(x)."]},
+{id:"dow",t:TOP.dow,lv:"pr",tp:"dow",
+ def:["Dowód geometryczny to ciąg uzasadnień: zaczynamy od założeń, korzystamy z twierdzeń i dochodzimy do tezy. Każdy krok musi mieć uzasadnienie.","Najczęstsze narzędzia: suma kątów w trójkącie (180°), kąty wierzchołkowe i naprzemianległe, kąt środkowy i wpisany, styczna ⟂ promień, przystawanie i podobieństwo trójkątów.","Rysunek pomaga zauważyć zależności, ale nie jest dowodem – nie wolno czytać własności z rysunku."],
+ wz:["kąt wpisany = ½·kąt środkowy oparty na tym samym łuku","czworokąt wpisany w okrąg: suma kątów przeciwległych = 180°","czworokąt opisany na okręgu: a + c = b + d","twierdzenie o odcinkach stycznych: |PA| = |PB|","twierdzenie o dwusiecznej: |AD|/|DB| = |AC|/|CB|"],
+ bl:["Wnioskowanie z rysunku (np. „bo wygląda na prostopadłe”).","Brak oznaczeń kątów i odcinków – dowód staje się nieczytelny.","Pominięcie uzasadnienia przejścia, np. brak powołania się na twierdzenie."],
+ ws:["Wypisz założenia i tezę jako pierwsze, potem oznacz kąty literami (α, β).","Punkty w arkuszu CKE przyznawane są za kolejne poprawne uzasadnione kroki – zapisuj każdy z nich.","Jeśli nie umiesz skończyć dowodu, napisz część rozumowania: dostaniesz punkty cząstkowe."],
+ r:["Czworokąt wpisany i opisany, kąt między styczną a cięciwą, potęga punktu względem okręgu, twierdzenie o dwusiecznej, wzory P = abc/4R, r = P/p."]},
+{id:"prz",t:TOP.prz,lv:"pr",tp:"prz",
+ def:["Przekrój bryły płaszczyzną to część wspólna bryły i płaszczyzny. Dla wielościanu jest to wielokąt, którego boki leżą na ścianach.","Przekrój osiowy walca to prostokąt, stożka – trójkąt równoramienny, kuli – koło (każdy przekrój kuli jest kołem).","Kąt nachylenia płaszczyzny przekroju do podstawy mierzymy między dwiema prostymi prostopadłymi do krawędzi wspólnej, leżącymi w obu płaszczyznach."],
+ wz:["przekątna sześcianu: a√3, przekątna ściany: a√2","przekątna prostopadłościanu: √(a² + b² + c²)","przekrój kuli odległy o d od środka: ρ = √(R² − d²)","przekrój równoległy do podstawy ostrosłupa jest podobny do podstawy; stosunek pól = k²","twierdzenie o trzech prostych prostopadłych"],
+ bl:["Nierozpoznanie kształtu przekroju (np. trójkąt zamiast czworokąta).","Błędnie wskazany kąt nachylenia (np. kąt między krawędziami zamiast między wysokościami do krawędzi wspólnej).","Pole przekroju liczone z długości przekątnej bryły zamiast przekątnej przekroju."],
+ ws:["Wyznacz, które ściany przecina płaszczyzna, i połącz punkty leżące w tej samej ścianie.","Wprowadź układ współrzędnych albo wypisz trójkąty prostokątne – prawie zawsze wystarcza twierdzenie Pitagorasa.","Przy kącie nachylenia narysuj trójkąt prostokątny z wysokością bryły."],
+ r:["Sześcian: przekrój będący sześciokątem foremnym, rombem, trójkątem równobocznym. Walec przecięty płaszczyzną skośną – pole przekroju P = pole rzutu/cos α. Kula wpisana w stożek i ostrosłup – okrąg wpisany w przekrój."]}
+);
+const add=(id,t)=>PW.find(s=>s.id===id).ws.push(t);
+add("fun","Wykresy z wartością bezwzględną i przekształcenia wykresów mają osobny dział: „"+TOP.abs+"”.");
+add("plan","Dowody geometryczne – osobny dział „"+TOP.dow+"” z zadaniami w stylu CKE.");
+add("ster","Przekroje brył (sześcian, graniastosłupy, ostrosłupy, walec, stożek, kula) – osobny dział „"+TOP.prz+"”.");
+}
+
 function pwGen(topic,n,seedBase){
  const tps=[...CT.p.filter(t=>t.t===topic).map(t=>({t,l:"p"})),...CT.r.filter(t=>t.t===topic).map(t=>({t,l:"r"}))];
  const seen=new Set(),out=[];
@@ -118,7 +146,7 @@ function pwInit(){document.getElementById("pwnav").innerHTML=PW.map(s=>`<button 
 const pwUl=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 function pwShow(id){const s=PW.find(x=>x.id===id);PWcur=id;
  document.querySelectorAll("#pwnav button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
- const ex=pwExamples(s.t,3,123000+PW.indexOf(s)*1000),tk=pwGen(s.t,7,456000+PW.indexOf(s)*1000);
+ const ex=pwExamples(s.t,3,123000+PW.indexOf(s)*1000),tk=(g=>g.length?g:pwExamples(s.t,6,456000+PW.indexOf(s)*1000))(pwGen(s.t,7,456000+PW.indexOf(s)*1000));
  const lvTxt={pr:"Podstawa i rozszerzenie",p:"Podstawa",r:"Tylko rozszerzenie"}[s.lv];
  document.getElementById("pwbody").innerHTML=`<div class="card"><h2>${s.t} <span class="tag ${s.lv==="r"?"rtag":""}">${lvTxt}</span></h2>
  <h3>Co trzeba wiedzieć</h3>${pwUl(s.def)}
