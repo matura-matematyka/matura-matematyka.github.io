@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12151c">
+<title>Matura z matematyki – baza wiedzy</title>
+<style>
+:root{--bg:#12151c;--surface:#1a1f2b;--surface2:#232a39;--surface3:#2b3447;--ink:#e6e9f0;--ink2:#c4cad8;--mut:#9aa3b5;--line:#2d3649;--acc:#6ea8ff;--acc2:#8fbaff;--acc-ink:#0b1220;--accbg:rgba(110,168,255,.14);--ok:#4ade80;--okbg:rgba(74,222,128,.11);--bad:#f87171;--badbg:rgba(248,113,113,.12);--warn:#fbbf24;--warnbg:rgba(251,191,36,.14);--vio:#a78bfa;--viobg:rgba(167,139,250,.11);--r:12px;--navh:56px;--shadow:0 2px 10px rgba(0,0,0,.28)}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#1c2a4d 0%,#161c2b 70%);padding:22px 20px;border-bottom:1px solid var(--line)}
+header h1{margin:0 0 2px;font-size:1.55rem;letter-spacing:.2px}header div{color:var(--ink2);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:9px 16px;background:rgba(18,21,28,.94);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+nav button{border:1px solid transparent;background:var(--surface2);color:var(--ink2);padding:7px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600;transition:background .15s,color .15s}
+nav button:hover{background:var(--surface3);color:var(--ink)}
+nav button.on{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 2px var(--accbg)}
+main{max-width:960px;margin:22px auto 60px;padding:0 16px}
+section{display:none}section.on{display:block;animation:fi .18s ease}
+@keyframes fi{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+h2{margin:6px 0 10px;font-size:1.4rem;color:#f2f5fb}h3{margin:0 0 6px;font-size:1.04rem;color:#f2f5fb}
+p{margin:.5em 0}
+.mut{color:var(--mut);font-size:.92rem}
+a{color:var(--acc2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:.88rem}
+code,.f{background:var(--surface2);color:#cfe0ff;padding:2px 7px;border-radius:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:.95em;word-break:break-word}
+ul,ol{padding-left:22px}li{margin:3px 0}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+button{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.act{background:var(--acc);color:var(--acc-ink);border:0;padding:8px 15px;border-radius:9px;cursor:pointer;margin-top:6px;font-weight:700;transition:filter .15s,transform .05s}
+button.act:hover{filter:brightness(1.1)}button.act:active{transform:translateY(1px)}button.act:disabled{opacity:.45;cursor:not-allowed}
+button.act.sec{background:var(--surface3);color:var(--ink);border:1px solid var(--line)}
+input,select{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+input::placeholder{color:var(--mut)}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);flex:0 0 auto}
+.lvl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lvl button{border:2px solid var(--acc);background:transparent;color:var(--acc2);padding:8px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+.lvl button.on{background:var(--acc);color:var(--acc-ink)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.flt input{flex:1;min-width:200px}
+.chk{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.tag{font-size:.7rem;background:var(--accbg);color:var(--acc2);padding:2px 9px;border-radius:10px;vertical-align:middle;margin-left:4px;font-weight:700;white-space:nowrap}
+.tag.pts{background:var(--warnbg);color:var(--warn)}
+.rbadge,.rtag{background:var(--viobg);color:#c4b5fd;font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:8px;border:1px solid rgba(167,139,250,.3)}
+.rbox{background:var(--viobg);border-left:4px solid var(--vio);padding:6px 14px;border-radius:8px;margin-top:12px}
+.ex{font-size:.92rem;color:var(--mut);margin:2px 0 8px}.wzr{padding:7px 0;border-bottom:1px solid var(--line)}.wzr:last-child{border-bottom:0}
+.st{padding:9px 12px;margin:7px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface2)}.stt{margin-bottom:6px}
+.pf{display:flex;gap:6px}
+.pf button{width:46px;padding:5px 0;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font-weight:800;cursor:pointer}
+.pf button.sel{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.pf button:disabled{cursor:default}
+.st.good{border-color:var(--ok);background:var(--okbg)}.st.badr{border-color:var(--bad);background:var(--badbg)}
+.why{margin-top:7px;font-size:.93rem;color:var(--ink2)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.opt{text-align:left;padding:10px 13px;border:2px solid var(--line);background:var(--surface2);border-radius:10px;cursor:pointer;color:var(--ink);transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--surface3)}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt:disabled{cursor:default}
+.sol{display:none;margin-top:10px;padding:11px 14px;background:var(--okbg);border-left:4px solid var(--ok);border-radius:8px;color:var(--ink)}.sol.show{display:block}
+.sol.wrongsol{background:var(--badbg);border-left-color:var(--bad)}
+.steps{margin:6px 0 8px;padding-left:24px}.steps li{padding:2px 0}.steps li::marker{color:var(--acc2);font-weight:700}
+.fin{background:rgba(74,222,128,.15);border-left:4px solid var(--ok);padding:8px 12px;border-radius:8px;margin-top:6px}
+.scheme{margin-top:10px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.scheme table{width:auto}.scheme td{border:0;padding:2px 10px 2px 0}.pt{font-weight:700;white-space:nowrap;color:var(--warn)}
+.keygrid{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem}.keygrid span{min-width:46px;color:var(--ink2)}.keygrid b{color:var(--acc2)}
+.spbar{position:sticky;top:var(--navh);z-index:5;background:rgba(26,31,43,.97);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;box-shadow:var(--shadow)}
+.progress{flex:1;min-width:120px;height:10px;background:var(--surface3);border-radius:6px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .25s}
+.big{font-size:1.7rem;font-weight:800;margin:6px 0;color:var(--acc2)}
+.ptin{margin-left:8px;color:var(--ink2)}.ptin input{width:74px;padding:6px 8px}
+.pwnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pwnav button{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);padding:6px 12px;border-radius:16px;cursor:pointer;font-size:.88rem}
+.pwnav button:hover{border-color:var(--acc)}.pwnav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.ex1{border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:700px){
+ body{font-size:15.5px}header{padding:16px 14px}header h1{font-size:1.3rem}
+ nav{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;gap:5px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}nav button{white-space:nowrap;flex:0 0 auto}
+ main{padding:0 10px;margin-top:14px}.card{padding:13px 13px}.grid,.opts{grid-template-columns:1fr}
+ .spbar{padding:8px 10px}.pf button{width:52px;padding:8px 0}.lvl button{flex:1}
+ table{display:block;overflow-x:auto}
+}
+@media print{nav,.lvl,.flt{display:none}body{background:#fff;color:#000}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><h1>📐 Matura z matematyki</h1><div>Poziom podstawowy i rozszerzony · wzory · pewniaki · zadania testowe</div></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="arkusze">
+<h2>Arkusze maturalne</h2>
+<div class="card">
+<p>Oficjalne arkusze, zasady oceniania i <b>klucze odpowiedzi</b> z poprzednich lat publikuje Centralna Komisja Egzaminacyjna. Zadania CKE są chronione, dlatego strona do nich linkuje i nie kopiuje ich treści.</p>
+<table>
+<tr><th>Źródło</th><th>Co tam znajdziesz</th></tr>
+<tr><td><a href="https://cke.gov.pl" target="_blank" rel="noopener">cke.gov.pl</a></td><td>Oficjalne arkusze, odpowiedzi i schematy punktowania, wszystkie sesje, poziom podstawowy i rozszerzony (zakładka „Egzamin maturalny” → „Arkusze”).</td></tr>
+<tr><td><a href="https://arkusze.pl" target="_blank" rel="noopener">arkusze.pl</a></td><td>Archiwum arkuszy CKE uporządkowane według roku i poziomu, z odpowiedziami.</td></tr>
+<tr><td><a href="https://www.google.com/search?q=matura+matematyka+podstawowa+arkusz+cke+odpowiedzi" target="_blank" rel="noopener">Szukaj: poziom podstawowy</a></td><td>Skrót do wyszukiwarki.</td></tr>
+<tr><td><a href="https://www.google.com/search?q=matura+matematyka+rozszerzona+arkusz+cke+odpowiedzi" target="_blank" rel="noopener">Szukaj: poziom rozszerzony</a></td><td>Skrót do wyszukiwarki.</td></tr>
+</table>
+<p class="mut">Układ stron CKE zmienia się co jakiś czas, więc jeśli link prowadzi do ogólnej strony, szukaj w zakładce „Arkusze”.</p>
+</div>
+<div class="card"><h3>Jak ćwiczyć z arkuszami</h3>
+<ol><li>Zrób arkusz z limitem czasu (170 min na podstawie, 180 min na rozszerzeniu).</li>
+<li>Sprawdź wynik z oficjalnym kluczem i schematem punktowania.</li>
+<li>Każdy błąd zapisz i wróć do niego po kilku dniach.</li></ol></div>
+</section>
+
+<section id="wzory">
+<h2>Karta wzorów z wytłumaczeniem</h2>
+<p class="mut">Pod każdym wzorem jest opis, co oznacza i kiedy go używać. Na egzaminie obowiązuje oficjalna karta CKE.</p>
+<div id="wz"></div>
+</section>
+
+<section id="klucz">
+<h2>Klucz odpowiedzi</h2>
+<div class="card">
+<p>Oficjalne klucze do arkuszy CKE znajdziesz razem z arkuszami (zakładka „Arkusze”) na <a href="https://cke.gov.pl" target="_blank" rel="noopener">cke.gov.pl</a> lub <a href="https://arkusze.pl" target="_blank" rel="noopener">arkusze.pl</a>.</p>
+<p>Klucze do <b>zadań z tej strony</b> są przy każdym zadaniu: w zakładce „Zadania testowe” kliknij „Sprawdź” lub „Pokaż rozwiązanie”. Zbiorcze zestawienie jest poniżej.</p>
+<div id="keytable"></div>
+</div>
+</section>
+
+<section id="pewniaki">
+<h2>Pewniaki</h2>
+<p class="mut">Typy zadań, które wracają niemal co roku. Każde ma rozwiązanie krok po kroku.</p>
+<div class="lvl"><button id="lp" class="on" onclick="setLvl('p')">Poziom podstawowy</button><button id="lr" onclick="setLvl('r')">Poziom rozszerzony</button></div>
+<div id="pew"></div>
+</section>
+
+<section id="kroki">
+<h2>Rozwiązania krok po kroku</h2>
+<p class="mut">Wszystkie pewniaki z pełnym rozpisaniem na numerowane kroki. Wybierz poziom, temat lub wpisz szukaną frazę.</p>
+<div class="lvl"><button id="kp" class="on" onclick="setK('p')">Poziom podstawowy</button><button id="kr" onclick="setK('r')">Poziom rozszerzony</button></div>
+<div class="flt"><input id="kq" type="search" placeholder="Szukaj w zadaniach i rozwiązaniach…" oninput="renderK()"><select id="kt" onchange="renderK()"></select></div>
+<div id="kcount" class="mut"></div>
+<div id="kl"></div>
+</section>
+<section id="pf">
+<h2>Prawda / Fałsz</h2>
+<p class="mut">Jak na nowej maturze: kontekst i kilka stwierdzeń. Przy każdym wybierz P (prawda) albo F (fałsz), potem kliknij „Sprawdź”.</p>
+<div class="lvl"><button id="tp" class="on" onclick="setTF('p')">Poziom podstawowy</button><button id="tr" onclick="setTF('r')">Poziom rozszerzony</button></div>
+<div class="card"><div id="tfsum"></div><button class="act" onclick="checkAllTF()">Sprawdź wszystkie</button> <button class="act sec" onclick="resetTF()">Wyczyść odpowiedzi</button></div>
+<div id="tfl"></div>
+</section>
+<section id="spr">
+<h2>Sprawdź wiedzę</h2>
+<p class="mut">Sprawdzian w stylu egzaminu: 20 różnych wersji na każdym poziomie, każda z nowymi zadaniami. Podstawa: Prawda/Fałsz, zadania zamknięte i otwarte. Rozszerzenie: zadania otwarte.</p>
+<div class="lvl"><button id="sbp" class="on" onclick="setS('p')">Poziom podstawowy</button><button id="sbr" onclick="setS('r')">Poziom rozszerzony</button></div>
+<div class="card"><div class="flt"><select id="sv"></select><label class="chk"><input type="checkbox" id="stm" checked> <span id="stl">Licznik czasu (170 min)</span></label><button class="act" onclick="spStart()">Rozpocznij sprawdzian</button></div></div>
+<div id="sprbar"></div>
+<div id="sprbody"></div>
+<div class="card" id="sprres" style="display:none"></div>
+<div class="card"><h3>Historia wyników</h3><div id="sprhist"></div></div>
+</section>
+<section id="powt">
+<h2>Powtórki dział po dziale</h2>
+<p class="mut">Wybierz dział: teoria, typowe błędy, wskazówki do arkuszy, przykłady krok po kroku i zadania sprawdzające. Znacznik <span class="rbadge">R</span> oznacza materiał rozszerzony.</p>
+<div id="pwnav" class="pwnav"></div>
+<div id="pwbody"></div>
+</section>
+<section id="zamkniete">
+<h2>Zadania zamknięte</h2>
+<p class="mut">Wybierz odpowiedź A–D i kliknij „Sprawdź”. Po sprawdzeniu zobaczysz krótkie rozwiązanie.</p>
+<div class="lvl"><button id="zbp" class="on" onclick="setZ('p')">Poziom podstawowy</button><button id="zbr" onclick="setZ('r')">Poziom rozszerzony</button></div>
+<div class="flt"><input id="zq" type="search" placeholder="Szukaj w treści zadań…" oninput="zReset()"><select id="zt" onchange="zReset()"></select></div>
+<div class="card"><div id="zsum"></div><button class="act" onclick="zCheckAll()">Sprawdź wszystkie z odpowiedzią</button> <button class="act sec" onclick="zClear()">Wyczyść odpowiedzi</button></div>
+<div id="zl"></div>
+<div id="zmore" style="display:none;text-align:center"><button class="act" onclick="zMore()">Pokaż więcej zadań</button></div>
+</section>
+
+<section id="otwarte">
+<h2>Zadania otwarte</h2>
+<p class="mut">Najpierw rozwiąż na kartce, potem odsłoń rozwiązanie, odpowiedź i schemat punktowania.</p>
+<div class="lvl"><button id="obp" class="on" onclick="setO('p')">Poziom podstawowy</button><button id="obr" onclick="setO('r')">Poziom rozszerzony</button></div>
+<div class="flt"><input id="oq" type="search" placeholder="Szukaj w treści i rozwiązaniach…" oninput="oReset()"><select id="ot" onchange="oReset()"></select></div>
+<div class="card mut" id="ocount"></div>
+<div id="ol"></div>
+<div id="omore" style="display:none;text-align:center"><button class="act" onclick="oMore()">Pokaż więcej zadań</button></div>
+</section>
+
+</main>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="tf.js"></script>
+<script src="gen.js"></script>
+<script src="zam.js"></script>
+<script src="gen2.js"></script>
+<script src="otw.js"></script>
+<script src="spr.js"></script>
+<script src="powt.js"></script>
+<script>
+const tabs=[["arkusze","Arkusze"],["wzory","Karta wzorów"],["klucz","Klucz odpowiedzi"],["pewniaki","Pewniaki"],["kroki","Rozwiązania krok po kroku"],["zamkniete","Zadania zamknięte"],["pf","Prawda/Fałsz"],["otwarte","Zadania otwarte"],["spr","Sprawdź wiedzę"],["powt","Powtórki"]];
+const nav=document.getElementById("nav");
+tabs.forEach(([id,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));location.hash=id;window.scrollTo(0,0)}
+
+
+
+const ans=p=>(p[2].match(/<b>(.*?)<\/b>/)||[,""])[1];
+const pt=arr=>"<table>"+arr.map((p,i)=>`<tr><td>${i+1}. ${p[0]}</td><td>${ans(p)}</td></tr>`).join("")+"</table>";
+let kt=zKey()+oKey()+"<h3 style='margin-top:14px'>Pewniaki: poziom podstawowy</h3>"+pt(PEW.p)+"<h3 style='margin-top:14px'>Pewniaki: poziom rozszerzony</h3>"+pt(PEW.r);
+document.getElementById("keytable").innerHTML=kt+tfKey();
+let klvl="p";
+function setK(l){klvl=l;document.getElementById("kp").classList.toggle("on",l==="p");document.getElementById("kr").classList.toggle("on",l==="r");fillTopics();renderK()}
+function fillTopics(){const sel=document.getElementById("kt");const cur=sel.value;const ts=[...new Set(PEW[klvl].map(topicOf))].sort((a,b)=>a.localeCompare(b,"pl"));sel.innerHTML='<option value="">Wszystkie tematy</option>'+ts.map(t=>`<option>${t}</option>`).join("");if(ts.includes(cur))sel.value=cur}
+function renderK(){
+  const q=document.getElementById("kq").value.trim().toLowerCase(),t=document.getElementById("kt").value;
+  const strip=h=>h.replace(/<[^>]*>/g,"").toLowerCase();
+  const items=PEW[klvl].map((p,i)=>({p,i,t:topicOf(p)})).filter(o=>(!t||o.t===t)&&(!q||strip(o.p[0]+" "+o.p[1]+" "+o.p[2]).includes(q)));
+  document.getElementById("kcount").textContent=`Zadań: ${items.length} z ${PEW[klvl].length}`;
+  document.getElementById("kl").innerHTML=items.map(o=>{
+    const steps=o.p[2].split("<br>");
+    const last=steps[steps.length-1];const body=steps.slice(0,-1);
+    const li=body.map(s=>`<li>${s}</li>`).join("");
+    return `<div class="card"><h3>${o.i+1}. ${o.p[0]} <span class="tag">${o.t}</span></h3><p>${o.p[1]}</p><ol class="steps">${li}</ol><div class="fin">${last}</div></div>`}).join("")||'<div class="card">Brak wyników.</div>';
+}
+document.getElementById("kt").innerHTML="";
+setK("p");
+setO("p");
+pwInit();
+spInit();
+setZ("p");
+setTF("p");
+function setNavH(){document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px")}
+setNavH();window.addEventListener("resize",setNavH);
+show(location.hash.slice(1)&&tabs.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):"arkusze");
+</script>
+</body>
+</html>
