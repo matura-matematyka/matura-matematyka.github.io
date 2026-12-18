@@ -1,6 +1,6 @@
 # Matura z matematyki
 
-**Otwórz stronę: https://sergiosochanskiracingpoland-dotcom.github.io/matura-matematyka/**
+**Otwórz stronę: [https://matura-matematyka.github.io/](https://matura-matematyka.github.io/)**
 
 Interaktywna strona do nauki do matury z matematyki — poziom podstawowy i rozszerzony.
 
