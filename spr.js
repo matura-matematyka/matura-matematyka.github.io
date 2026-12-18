@@ -1,7 +1,7 @@
-/* Sprawdziany: 24 wersje na poziom (21–24: tematyczne – wartość bezwzględna, dowody, przekroje, mieszana), nowe zadania generowane deterministycznie dla każdej wersji. */
-const NV=24,SPKEY="matura_spr_v1",MINS={p:180,r:180};
+/* Sprawdziany: 28 wersji na poziom (21–28: tematyczne – wartość bezwzględna, dowody, przekroje, mieszana, złożenia i monotoniczność, ciągi, prosta i parabola, układy równań), nowe zadania generowane deterministycznie dla każdej wersji. */
+const NV=28,SPKEY="matura_spr_v1",MINS={p:180,r:180};
 function shufIdx(n,seed){seedR(seed);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(_R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const THEME={21:["abs"],22:["dow"],23:["prz"],24:["abs","dow","prz"]};
+const THEME={21:["abs"],22:["dow"],23:["prz"],24:["abs","dow","prz"],25:["cmp","mof"],26:["moc"],27:["par"],28:["ukl","par","cmp","mof"]};
 function themed(arr,list,v,n,seed){if(!THEME[v])return list.slice(0,n);const nm=THEME[v].map(k=>TOP[k]),pr=shufIdx(arr.length,seed+v).filter(i=>nm.includes(arr[i].t));return pr.concat(list.filter(i=>!pr.includes(i))).slice(0,n)}
 function buildVersion(L,v){
  const V={L,v,tf:[],cl:[],op:[]};

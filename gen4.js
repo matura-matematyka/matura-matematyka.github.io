@@ -34,7 +34,7 @@ add("p","stat",()=>{const c=pk([60,70,75,80,85,90,95]);return{q:`Wynik uczennicy
 add("p","wiel",()=>{let p,q,k;do{p=ri(-4,4);q=ri(-5,5);k=nz(-3,3)}while(p===0&&q===0);const c3=1,c2=p-k,c1=q-k*p,c0=-k*q;
  const Q=qd(1,p,q);check(((x)=>x*x*x+c2*x*x+c1*x+c0)(k)===0,"w1");
  return{q:`Wielomian W(x) = ${cub(1,c2,c1,c0)} dzielimy przez dwumian (x ${k>0?"−":"+"} ${Math.abs(k)}). Iloraz z tego dzielenia jest równy`,a:Q,
- w:[qd(1,-p,q),qd(1,p,-q),qd(1,p+k,q),qd(1,p,q+1),qd(1,-p,-q)],s:[`Wielomian jest podzielny przez (x ${k>0?"−":"+"} ${Math.abs(k)}), bo W(${k}) = 0.`,`Dzielimy: W(x) = (x ${k>0?"−":"+"} ${Math.abs(k)})(${Q}).`,`Sprawdzenie: (x ${k>0?"−":"+"} ${Math.abs(k)})(${Q}) daje x³ ${c2>=0?"+":"−"} ${Math.abs(c2)}x² ${c1>=0?"+":"−"} ${Math.abs(c1)}x ${c0>=0?"+":"−"} ${Math.abs(c0)}.`]}});
+ w:[qd(1,-p,q),qd(1,p,-q),qd(1,p+k,q),qd(1,p,q+1),qd(1,-p,-q)],s:[`Wielomian jest podzielny przez (x ${k>0?"−":"+"} ${Math.abs(k)}), bo W(${k}) = 0.`,`Dzielimy: W(x) = (x ${k>0?"−":"+"} ${Math.abs(k)})(${Q}).`,`Sprawdzenie: (x ${k>0?"−":"+"} ${Math.abs(k)})(${Q}) daje ${cub(1,c2,c1,c0)}.`]}});
 add("p","wiel",()=>{const t=pk([[1,2],[1,3],[2,3],[1,4],[2,4],[3,4],[1,5],[2,5]]),[u,v]=t,S=u*u+v*v,P=u*u*v*v;
  return{q:`Liczba rozwiązań rzeczywistych równania x⁴ − ${S}x² + ${P} = 0 jest równa`,a:4,w:[2,3,1,0],s:[`Podstawiamy t = x², t ≥ 0: t² − ${S}t + ${P} = 0.`,`Δ = ${S*S} − ${4*P} = ${S*S-4*P} = ${(u*u-v*v)**2}, więc t = ${u*u} lub t = ${v*v}.`,`Obie wartości są dodatnie, więc x = ±${u} lub x = ±${v}: razem 4 rozwiązania.`]}});
 add("p","wiel",()=>{let a,b;do{a=nz(-5,5);b=ri(2,5)}while(Math.abs(a)===b);const S=-a;
