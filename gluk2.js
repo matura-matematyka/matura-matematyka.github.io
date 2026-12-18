@@ -119,7 +119,7 @@ const seqPlot=(an,n1,alt,o)=>{o=o||{};const v=[];for(let n=1;n<=n1;n++)v.push(an
  const P=D.plot({x0:0,x1:n1+1,y0:lo,y1:hi,tx:1,ty:st,lx:1,ly:st,w:340,h:230,xn:"n",yn:"aₙ"});P.grid().axes();v.forEach((y,i)=>P.pt(i+1,y,"",{c:K.f,r:4}));return P.out(alt)};
 const lst=(an,k)=>Array.from({length:k},(_,i)=>`a${sub(i+1)} = ${N(an(i+1))}`).join(", ");
 const cmp=(d)=>d>0?GT:d<0?LT:"=";
-const kindOf=(an,n0,n1)=>{let up=true,dn=true,nd=true,ni=true;for(let n=n0;n<n1;n++){const d=an(n+1)-an(n);if(!(d>1e-12))up=false;if(!(d<-1e-12))dn=false;if(d<-1e-12)nd=false;if(d>1e-12)ni=false}return up?"rosnący":dn?"malejący":(nd?"niemalejący":ni?"nierosnący":"niemonotoniczny")};
+const kindOf=(an,n0,n1)=>{let up=true,dn=true,nd=true,ni=true;for(let n=n0;n<n1;n++){const sc=Math.max(Math.abs(an(n)),Math.abs(an(n+1)),1e-300),d=(an(n+1)-an(n))/sc;if(!(d>1e-9))up=false;if(!(d<-1e-9))dn=false;if(d<-1e-9)nd=false;if(d>1e-9)ni=false}return up?"rosnący":dn?"malejący":(nd?"niemalejący":ni?"nierosnący":"niemonotoniczny")};
 
 /* ---- PODSTAWA (P) ---- */
 /* CP1 liniowy wzór ogólny */
@@ -184,8 +184,8 @@ reg("p",Cq,()=>{const q=pk([2,3,0.5,-2,1.5]),a1=nz(-4,4),f=n=>a1*Math.pow(q,n-1)
 reg("p",Cq,()=>{const k=ri(5,12),an=n=>-n*n+k*n;let mx=1;for(let n=1;n<30;n++)if(an(n)>an(mx))mx=n;const tie=(k%2===1);
  const fg=seqPlot(an,Math.min(k+1,11),"Wyrazy ciągu aₙ = −n² + kn");
  return{q:`Ciąg (aₙ) jest określony wzorem aₙ = −n² + ${k}n. Wyznacz aₙ₊₁ − aₙ, ustal, dla jakich n ciąg rośnie, a dla jakich maleje, i podaj największy wyraz ciągu.${fg}`,
- s:[`aₙ₊₁ − aₙ = −(n + 1)² + ${k}(n + 1) + n² − ${k}n = −2n − 1 + ${k} = ${k-1} − 2n.`,`aₙ₊₁ ${GT} aₙ ⇔ ${k-1} − 2n ${GT} 0 ⇔ n ${LT} ${N((k-1)/2)}, a aₙ₊₁ ${LT} aₙ ⇔ n ${GT} ${N((k-1)/2)}.`,tie?`Ciąg rośnie do wyrazu a${sub((k+1)/2)}, a a${sub((k+1)/2)} = a${sub((k+1)/2+1)}? Sprawdzamy: dla n = ${(k-1)/2} różnica to ${k-1-(k-1)} = 0, więc a${sub((k-1)/2)} = a${sub((k+1)/2)}.`:`Różnica jest dodatnia dla n ≤ ${Math.floor((k-1)/2)}, czyli ciąg rośnie do wyrazu a${sub(Math.floor((k-1)/2)+1)}, a od niego maleje.`,`Największy wyraz: ${lst(an,0)}a${sub(mx)} = ${N(an(mx))}${tie?` (także a${sub(mx+1)} = ${N(an(mx+1))}`:""}${tie?")":""}.`.replace("a₀",""),],
- a:`największy wyraz: a${sub(mx)} = ${N(an(mx))}`,sc:mkSc([["Różnica aₙ₊₁ − aₙ = "+(k-1)+" − 2n.",1],["Przedziały wzrostu i spadku.",1],["Wskazanie największego wyrazu.",1],["Obliczenie jego wartości.",1]])}},3);
+ s:[`aₙ₊₁ − aₙ = −(n + 1)² + ${k}(n + 1) + n² − ${k}n = −2n − 1 + ${k} = ${k-1} − 2n.`,`aₙ₊₁ ${GT} aₙ ⇔ ${k-1} − 2n ${GT} 0 ⇔ n ${LT} ${N((k-1)/2)}, a aₙ₊₁ ${LT} aₙ ⇔ n ${GT} ${N((k-1)/2)}.`,tie?`Różnica jest dodatnia dla n ${LT} ${(k-1)/2} (ciąg rośnie do wyrazu a${sub((k-1)/2)}), równa 0 dla n = ${(k-1)/2} (stąd a${sub((k-1)/2)} = a${sub((k+1)/2)}) i ujemna dla n ${GT} ${(k-1)/2} (ciąg maleje od wyrazu a${sub((k+1)/2)}).`:`Różnica jest dodatnia dla n ≤ ${Math.floor((k-1)/2)}, czyli ciąg rośnie do wyrazu a${sub(Math.floor((k-1)/2)+1)}, a od niego maleje.`,`Największy wyraz ciągu jest równy ${N(an(mx))}${tie?` (a${sub(mx)} = a${sub(mx+1)})`:` (to wyraz a${sub(mx)})`}.`],
+ a:`największy wyraz: ${N(an(mx))}, ${tie?"a"+sub(mx)+" = a"+sub(mx+1):"a"+sub(mx)}`,sc:mkSc([["Różnica aₙ₊₁ − aₙ = "+(k-1)+" − 2n.",1],["Przedziały wzrostu i spadku.",1],["Wskazanie największego wyrazu.",1],["Obliczenie jego wartości.",1]])}},3);
 
 /* CP10 kontekst: kapitał i wartość */
 reg("p",Cq,()=>{const up=pk([true,false]),c=pk([1000,2000,5000]),q=up?pk([1.05,1.04,1.1]):pk([0.9,0.8,0.95]),an=n=>c*Math.pow(q,n);
