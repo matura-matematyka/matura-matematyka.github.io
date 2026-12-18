@@ -45,14 +45,15 @@ function lex(s,mode){mode=mode||{}; // mode: {sub:true} ASCII minus allowed
    if(done){i=j;continue}
    if(UNITS.has(run)){push(T("UNIT",run));strong=true;i=j;continue}
    if(run.length>1){
-     if((run.length>5&&!(/^[A-Z]+$/.test(run)&&run.length<=8))||/^[A-Z][a-z]{2,}$/.test(run)||STOP.has(run.toLowerCase())){ok=false;break}
+     if((run.length>5&&!(/^[A-Z]+$/.test(run)&&run.length<=8))||/^[A-Z][a-z]{2,}$/.test(run)||(STOP.has(run.toLowerCase())&&!(j<n&&(SUB[s[j]]!==undefined||SUP[s[j]]!==undefined)))){ok=false;break}
      if(/[a-z]/.test(run)&&![...run].every(ch=>!/[a-z]/.test(ch)||WEAKLET.has(ch))){ok=false;break}
      if(/^[a-z]+$/.test(run)&&![...run].every(ch=>WEAKLET.has(ch))){ok=false;break}
      weak=true;for(const ch of run)push(T("VAR",ch,{run:run.length}));
    }else push(T("VAR",run,{single:true}));
    i=j;continue}
   if(c==="ā"){push(T("VAR","\\bar{a}",{single:true}));strong=true;i++;continue}
-  if(GREEK[c]){if(c==="Σ"){push(T("SUM","\\sum"));strong=true}else{push(T("VAR",GREEK[c],{greek:true,single:true}))}i++;continue}
+  if(c==="Σ"){push(T("SUM","\\sum"));strong=true;i++;continue}
+  if(GREEK[c]){push(T("VAR",GREEK[c],{greek:true,single:true}));i++;continue}
   if(SETS[c]){push(T("VAR",SETS[c],{set:true}));strong=true;i++;continue}
   if(VULG[c]){push(T("VULG",VULG[c]));strong=true;i++;continue}
   if(SUP[c]!==undefined){let v="";while(i<n&&SUP[s[i]]!==undefined){v+=SUP[s[i]];i++}push(T("SUP",v));strong=true;continue}
@@ -225,7 +226,7 @@ function classify(w,idx,ctx){
  if(/^(km|m|cm|mm|dm|kg|g|dag|l|ml|zł)\/(h|s|min|m|dm|cm|l|kg|dag|dl|godz)$/.test(core))return o;
  const r=lex(core,{afterEq:ctx.prevOp});
  if(!r.ok||!r.toks.length)return o;
- if(!ctx.strict&&r.weak&&STOP.has(core.replace(/[^A-Za-z]/g,"").toLowerCase()))return o;
+ if(!ctx.strict&&r.weak&&!/[₀-₉ₐ-ₜ⁰-⁹_^]/.test(core)&&STOP.has(core.replace(/[^A-Za-z]/g,"").toLowerCase()))return o;
  o.toks=r.toks;o.strong=r.strong;o.weak=r.weak;
  const tk=r.toks;
  if(tk.length===1&&tk[0].t==="OP"&&tk[0].raw!=="-"&&tk[0].raw!=="*"){o.kind="OP";return o}
@@ -297,7 +298,10 @@ function scan(text,opts){
      const fnArg=q>=0&&prev.toks[q].t==="FN"&&!prev.trail;
      const unit=x.toks.length&&x.toks[0].t==="UNIT"&&prev.kind==="NUM";
      const sq=lt&&lt.t==="SQRT";
-     if(!fnArg&&!unit&&!sq)break}}
+     const sumOp=sel.some(w=>w.toks.some(t=>t.t==="SUM"))&&!prev.trail;
+     const isSl=w=>w.toks.length===1&&w.toks[0].t==="SLASH", isVar=w=>w.toks.some(k=>k.t==="VAR"||k.t==="FN"||k.t==="SUB"||k.t==="SUP");
+     const slashOp=(isSl(x)&&isVar(prev))||(isSl(prev)&&isVar(x));
+     if(!fnArg&&!unit&&!sq&&!sumOp&&!slashOp)break}}
    depth+=depthOf(x);sel.push(x);prev=x;j++}
   runs.push(sel);i=Math.max(j,i+1)}
  /* złączenie serii rozdzielonych przecinkiem: „x = 2, y = 3” */
