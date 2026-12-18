@@ -13,7 +13,7 @@ function fxs(t){
  t=t.replace(/(^|[^\d.,\w)·\/])(−?)1·(?=[(\dA-Za-zπ√])/g,"$1$2");
  t=t.replace(/([a-zA-Zₙ])·1(?![\d.,·\w])/g,"$1");
  t=t.replace(/(\d+\/\d+) = \1(?![\d\/])/g,"$1");
- t=t.replace(/= (−?\d+(?:,\d+)?) = \1(?![\d,.\/])/g,"= $1");
+ t=t.replace(/= ([^\s=]+) = \1(?![^\s,.;:)]|[.,]\d)/g,(m,a)=>"= "+a);
  return t}
 function fx(s){if(typeof s!=="string")return s;return s.split(/(<[^>]*>)/).map((p,i)=>i%2?p:fxs(p)).join("")}
 window.cleanFx=fx;

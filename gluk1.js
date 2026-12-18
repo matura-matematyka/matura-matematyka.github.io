@@ -84,7 +84,7 @@ reg("r",A,()=>{const p=pk([2,3,-2,-3,4]),q=ri(-5,5),al=pk([1,-1,2]),be=ri(-3,3),
  check([-2,0,3].every(x=>ev(PL.comp(fp,gq),x)===ev(h,x)),"cmp6");
  const pg=`${N(p)}g(x)`;
  return{q:`Funkcja f jest określona wzorem f(x) = ${lf(p,q)}. Wiadomo, że (f∘g)(x) = ${PL.str(h)} dla każdej liczby rzeczywistej x. Wyznacz wzór funkcji g i oblicz g(${k}).`,
- s:[`Z definicji (f∘g)(x) = f(g(x)). Wstawiamy g(x) do wzoru funkcji f: f(g(x)) = ${pg}${q===0?"":sg(q)}.`,`Ta wielkość ma być równa ${PL.str(h)}, więc ${pg}${q===0?"":sg(q)} = ${PL.str(h)}.`,`${pg} = ${PL.str(h)}${q===0?"":(q>0?" − ":" + ")+Math.abs(q)} = ${PL.str(PL.sc(gq,p))}, więc g(x) = ${PL.str(gq)}.`,`g(${k}) = ${N(g(k))}.`,`Sprawdzenie: f(g(x)) = ${sl(p,q,PL.str(gq))} = ${PL.str(h)}, co zgadza się z podanym wzorem.`],
+ s:[`Z definicji (f∘g)(x) = f(g(x)). Wstawiamy g(x) do wzoru funkcji f: f(g(x)) = ${pg}${q===0?"":sg(q)}.`,`Ta wielkość ma być równa ${PL.str(h)}, więc ${pg}${q===0?"":sg(q)} = ${PL.str(h)}.`,`${pg} = ${PL.str(h)}${q===0?"":(q>0?" − ":" + ")+Math.abs(q)+" = "+PL.str(PL.sc(gq,p))}, więc g(x) = ${PL.str(gq)}.`,`g(${k}) = ${N(g(k))}.`,`Sprawdzenie: f(g(x)) = ${sl(p,q,PL.str(gq))} = ${PL.str(h)}, co zgadza się z podanym wzorem.`],
  a:`g(x) = ${PL.str(gq)}; g(${k}) = ${N(g(k))}`,
  sc:mkSc([["Zapisanie równania "+pg+(q===0?"":sg(q))+" = "+PL.str(h)+".",1],["Wyznaczenie wzoru g(x).",1],["Obliczenie g("+k+").",1]])}},3);
 

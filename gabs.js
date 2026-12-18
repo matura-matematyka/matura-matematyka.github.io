@@ -23,7 +23,7 @@ reg("p",A,()=>{const a=nz(-3,3),b=ri(-3,2),f=x=>Math.abs(x-a)+b;check(f(a)===b,"
 reg("p",A,()=>{const a=nz(-4,4),d=ri(1,5),b=ri(-2,2),c=b+d,f=x=>Math.abs(x-a)+b;check(f(a-d)===c&&f(a+d)===c,"p2");
  const fg=fig(Math.min(-1,a-d-2),Math.max(1,a+d+2),Math.min(0,b)-1,c+3,[[f]],P=>{P.hl(c,{c:K.g,dash:0,w:1.8});P.pt(a-d,c,"",{c:K.g});P.pt(a+d,c,"",{c:K.g})},`Wykres funkcji f(x) = ${ax(a)}${sgn(b)} i prosta y = ${c}`);
  return{q:`Na rysunku przedstawiono wykres funkcji f(x) = ${ax(a)}${sgn(b)} oraz prostą y = ${c}. Rozwiąż równanie ${ax(a)}${sgn(b)} = ${c}: najpierw odczytaj rozwiązania z rysunku, a potem uzasadnij je algebraicznie.${fg}`,
- s:[`Rozwiązania równania f(x) = ${c} to odcięte punktów wspólnych wykresu i prostej y = ${c}: z rysunku x = ${N(a-d)} i x = ${N(a+d)}.`,`Algebraicznie: ${ax(a)} = ${c}${b===0?"":" "+(b>0?"−":"+")+" "+Math.abs(b)} = ${d}.`,`Wartość bezwzględna jest równa ${d}, więc x − ${nw(a)} = ${d} lub x − ${nw(a)} = −${d}.`,`Stąd x = ${N(a+d)} lub x = ${N(a-d)}, co zgadza się z odczytem z rysunku.`],
+ s:[`Rozwiązania równania f(x) = ${c} to odcięte punktów wspólnych wykresu i prostej y = ${c}: z rysunku x = ${N(a-d)} i x = ${N(a+d)}.`,`Algebraicznie: ${ax(a)} = ${c}${b===0?"":" "+(b>0?"−":"+")+" "+Math.abs(b)+" = "+d}.`,`Wartość bezwzględna jest równa ${d}, więc x − ${nw(a)} = ${d} lub x − ${nw(a)} = −${d}.`,`Stąd x = ${N(a+d)} lub x = ${N(a-d)}, co zgadza się z odczytem z rysunku.`],
  a:`x = ${N(a-d)} lub x = ${N(a+d)}`,sc:mkSc([["Odczytanie obu rozwiązań z rysunku lub zapisanie |x − a| = d.",1],["Rozwiązanie obu równań i podanie obu rozwiązań.",1]])}},3);
 
 /* P3 nierówność z wartością bezwzględną */
