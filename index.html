@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#12151c">
 <title>Matura z matematyki – baza wiedzy</title>
+<link rel="preload" href="katex/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="katex/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
 :root{--bg:#12151c;--bar:rgba(18,21,28,.88);--surface:#1a1f2b;--surface2:#232a39;--surface3:#2b3447;--ink:#e8ebf2;--ink2:#c9cfdc;--mut:#9ca6ba;--head:#f4f6fb;--code:#d3e3ff;--line:#2d3649;--acc:#6ea8ff;--acc2:#93bcff;--acc-ink:#0b1220;--accbg:rgba(110,168,255,.15);--ok:#4ade80;--okbg:rgba(74,222,128,.11);--finbg:rgba(74,222,128,.15);--bad:#f87171;--badbg:rgba(248,113,113,.12);--warn:#fbbf24;--warnbg:rgba(251,191,36,.14);--vio:#a78bfa;--vio2:#c4b5fd;--viobg:rgba(167,139,250,.11);--r:14px;--navh:62px;--shadow:0 2px 10px rgba(0,0,0,.28)}
 :root[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--bar:rgba(244,246,251,.9);--surface:#ffffff;--surface2:#eef2f8;--surface3:#e0e7f2;--ink:#162033;--ink2:#2c3950;--mut:#546178;--head:#0d1627;--code:#1e3a8a;--line:#d3dbe8;--acc:#1d4ed8;--acc2:#1e40af;--acc-ink:#ffffff;--accbg:rgba(29,78,216,.1);--ok:#15803d;--okbg:rgba(21,128,61,.09);--finbg:rgba(21,128,61,.12);--bad:#b91c1c;--badbg:rgba(185,28,28,.08);--warn:#a15c07;--warnbg:rgba(161,92,7,.12);--vio:#6d28d9;--vio2:#5b21b6;--viobg:rgba(109,40,217,.08);--shadow:0 2px 10px rgba(22,32,51,.08)}
@@ -169,6 +172,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mini{display:flex;flex-direction:column;gap:3px;min-width:104px;font-size:.78rem;color:var(--mut);font-weight:700}.mini .meter{margin:0}
 .lvl.keep{display:flex}
 @media(max-width:700px){.mini{display:none}}
+
+/* skład wzorów (KaTeX, lokalnie) */
+.mf{font-family:KaTeX_Main,"Times New Roman",serif}
+.mf.mfr{white-space:normal}
+.mf .katex{font-size:1.1em;line-height:1.2;white-space:normal;text-rendering:auto}
+.mf .katex .base{white-space:nowrap}
+.mf .katex .frac-line{border-bottom-width:.055em!important}
+.mf.mfx{font-style:normal}
+.f{font-family:KaTeX_Main,"Times New Roman",serif;color:var(--ink);background:var(--surface2)}
+.f .katex{font-size:1.2em}
+button .mf,.opt .mf{pointer-events:none}
+.fig svg text{font-family:KaTeX_Main,"Times New Roman",serif}
+.fig svg text .mfv,.fig svg tspan.mfv{font-family:KaTeX_Math,KaTeX_Main,"Times New Roman",serif}
+html[data-theme=light] .spbar{background:rgba(255,255,255,.97)}
+@media(max-width:600px){.mf .katex{font-size:1.04em}.f .katex{font-size:1.12em}}
 </style>
 </head>
 <body>
@@ -306,6 +324,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </div>
 <nav class="bnav" id="bnavbox" aria-label="Szybkie menu"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="katex/katex.min.js"></script>
+<script src="math.js"></script>
+<script src="mathdom.js"></script>
 <script src="draw.js"></script>
 <script src="fig0.js"></script>
 <script src="data.js"></script>
