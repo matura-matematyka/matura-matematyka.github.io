@@ -39,6 +39,12 @@ const WZD=[
 ["pierwiastki wymierne: jeśli p/q (ułamek nieskracalny) jest pierwiastkiem wielomianu o współczynnikach całkowitych aₙxⁿ+…+a₀, to p | a₀ i q | aₙ","P","Lista kandydatów na pierwiastki. Pierwiastki całkowite (q=1) są w podstawie, wymierne na rozszerzeniu.","2x³ − 3x² − 3x + 2 = 0: kandydaci ±1, ±2, ±½; W(2)=16−12−6+2=0, W(−1)=0, W(½)=0 – to wszystkie trzy pierwiastki."],
 ["W(x) = (x−a)ᵏ·Q(x), Q(a) ≠ 0: przy k parzystym wykres w a „odbija się” od osi, przy k nieparzystym przecina oś","R","Nierówności wielomianowe: znak zmienia się tylko w pierwiastkach o nieparzystej krotności.","(x−1)²(x+2) ≥ 0 ⇔ x ≥ −2 (w x=1 znak się nie zmienia, ale x=1 jest rozwiązaniem)."]
 ]],
+["Wzory Viète’a: układanie równania i pierwiastki przekształcone",[
+["x² − (x₁+x₂)x + x₁x₂ = 0","P","Równanie o danych pierwiastkach (współczynnik przy x² równy 1). Wynika z Viète’a: jeśli znasz S = x₁+x₂ i P = x₁x₂, wpisujesz je wprost. Dla innego a mnożysz przez a.","Pierwiastki 2 i −5: S = −3, P = −10, więc x² + 3x − 10 = 0."],
+["(x₁−x₂)² = (x₁+x₂)² − 4x₁x₂ = Δ/a²;   x₁² + x₂² = (x₁+x₂)² − 2x₁x₂","P","Kwadrat różnicy pierwiastków i suma kwadratów: oba wyrażenia liczymy z S i P. Druga równość to Δ/a², bo Δ = a²(x₁−x₂)².","x² − 4x + 1 = 0: S = 4, P = 1, x₁²+x₂² = 16 − 2 = 14, (x₁−x₂)² = 16 − 4 = 12."],
+["(x₁+t) + (x₂+t) = S + 2t;   (x₁+t)(x₂+t) = P + tS + t²","R","Pierwiastki przesunięte o stałą t (np. x₁+3 i x₂+3). Nowe S′ i P′ liczymy z S i P, bez wyznaczania pierwiastków.","x² − 4x + 1 = 0, t = 3: S′ = 4 + 6 = 10, P′ = 1 + 12 + 9 = 22, czyli y² − 10y + 22 = 0."],
+["x₁/x₂ + x₂/x₁ = (S² − 2P)/P;   (x₁+1)(x₂+1) = P + S + 1","R","Wyrażenia z ułamkami i nawiasami sprowadzamy do S i P. Pierwsza równość: wspólny mianownik x₁x₂ i licznik x₁² + x₂².","x² − 4x + 1 = 0: x₁/x₂ + x₂/x₁ = 14/1 = 14; (x₁+1)(x₂+1) = 1 + 4 + 1 = 6."]
+]],
 ["Geometria analityczna",[
 ["odległość prostych równoległych Ax+By+C₁=0 i Ax+By+C₂=0:  d = |C₁ − C₂|/√(A²+B²)","P","Odległość dwóch prostych równoległych (te same A i B!); wynika ze wzoru na odległość punktu od prostej, który jest na karcie.","3x+4y−2=0 i 3x+4y+8=0: d = |−2−8|/5 = 2."],
 ["postać odcinkowa: x/a + y/b = 1  (a, b ≠ 0)","P","Prosta przecina osie w punktach (a, 0) i (0, b); pole trójkąta z osiami to |ab|/2.","3x + 4y = 12 ⇔ x/4 + y/3 = 1: punkty (4,0), (0,3), pole = 6."],

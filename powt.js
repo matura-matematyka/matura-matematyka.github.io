@@ -131,6 +131,17 @@ add("plan","Dowody geometryczne – osobny dział „"+TOP.dow+"” z zadaniami 
 add("ster","Przekroje brył (sześcian, graniastosłupy, ostrosłupy, walec, stożek, kula) – osobny dział „"+TOP.prz+"”.");
 }
 
+/* Wzory Viète’a: osobny podrozdział z wyprowadzeniem (wstawiony po „Funkcja kwadratowa”; TOP.viete ustawia viete.js) */
+{const at=PW.findIndex(s=>s.id==="kw")+1;
+PW.splice(at,0,
+{id:"viete",t:TOP.viete,lv:"pr",tp:"viete",
+ def:["Wzory Viète’a łączą pierwiastki x₁, x₂ równania kwadratowego ze współczynnikami, bez wyznaczania pierwiastków. Działają, gdy Δ ≥ 0 (pierwiastki rzeczywiste).","Suma pierwiastków to −b/a, iloczyn to c/a. Wyrażenia symetryczne (niezmienne przy zamianie x₁ z x₂) wyrażamy przez S = x₁ + x₂ i P = x₁x₂.","Układanie równania: jeśli znasz pierwiastki, równanie ma postać x² − Sx + P = 0 (po pomnożeniu przez a, jeśli trzeba)."],
+ wz:["x₁ + x₂ = −b/a,   x₁ · x₂ = c/a","ax² + bx + c = a(x − x₁)(x − x₂)","x² − (x₁ + x₂)x + x₁x₂ = 0 – równanie o danych pierwiastkach (a = 1)","x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂,   x₁³ + x₂³ = (x₁ + x₂)³ − 3x₁x₂(x₁ + x₂)","1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂) = −b/c","(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ = Δ/a²,   |x₁ − x₂| = √Δ/|a|"],
+ dv:["Niech x₁, x₂ będą pierwiastkami równania ax² + bx + c = 0 (a ≠ 0). Wtedy ax² + bx + c = a(x − x₁)(x − x₂).","Wymnóżmy nawiasy: a(x − x₁)(x − x₂) = a·x² − a(x₁ + x₂)·x + a·x₁x₂.","Porównujemy współczynniki przy tych samych potęgach x: −a(x₁ + x₂) = b oraz a·x₁x₂ = c.","Stąd x₁ + x₂ = −b/a oraz x₁·x₂ = c/a.","Drugi sposób, z jawnych wzorów x₁,₂ = (−b ± √Δ)/(2a): suma to (−b − √Δ + (−b + √Δ))/(2a) = −b/a, a iloczyn to (b² − Δ)/(4a²) = 4ac/(4a²) = c/a."],
+ bl:["Zapomnienie o minusie: suma pierwiastków to −b/a, a nie b/a.","Mylenie wzoru na iloczyn: x₁·x₂ = c/a, nie −c/a.","Liczenie x₁² + x₂² jako S² albo S² + 2P zamiast S² − 2P.","Stosowanie wzorów bez sprawdzenia Δ ≥ 0 (dla Δ < 0 pierwiastków rzeczywistych nie ma).","Przy równaniu bez postaci ogólnej (np. x² = 3x − 1) najpierw przenieś wszystko na jedną stronę."],
+ ws:["Najpierw zapisz równanie w postaci ogólnej ax² + bx + c = 0 i odczytaj a, b, c.","Gdy pytanie dotyczy wyrażenia symetrycznego, nie wyznaczaj pierwiastków: policz S i P, a potem podstaw.","Przy zadaniach z parametrem najpierw sprawdź Δ > 0 (dwa różne pierwiastki), dopiero potem warunki na znaki."],
+ r:["Warunki na znaki pierwiastków z parametrem m: oba dodatnie ⇔ Δ > 0, x₁ + x₂ > 0, x₁x₂ > 0; oba ujemne ⇔ Δ > 0, x₁ + x₂ < 0, x₁x₂ > 0; różne znaki ⇔ x₁x₂ < 0.","Warunki x₁² + x₂² = k oraz 1/x₁ + 1/x₂ = k prowadzą do równania w m (S i P zależą od m); rozwiązujemy je i sprawdzamy Δ > 0.","Pierwiastki przekształcone (np. x₁ + 3, 1/x₁): najpierw policz nową sumę S′ i iloczyn P′, potem zapisz równanie x² − S′x + P′ = 0."]}
+);}
 function pwGen(topic,n,seedBase){
  const tps=[...CT.p.filter(t=>t.t===topic).map(t=>({t,l:"p"})),...CT.r.filter(t=>t.t===topic).map(t=>({t,l:"r"}))];
  const seen=new Set(),out=[];
@@ -151,6 +162,7 @@ function pwShow(id){const s=PW.find(x=>x.id===id);PWcur=id;
  document.getElementById("pwbody").innerHTML=`<div class="card"><h2>${s.t} <span class="tag ${s.lv==="r"?"rtag":""}">${lvTxt}</span></h2>
  <h3>Co trzeba wiedzieć</h3>${pwUl(s.def)}
  <h3>Kluczowe wzory</h3>${pwUl(s.wz.map(x=>`<span class="f">${x}</span>`))}
+ ${s.dv?`<h3>Wyprowadzenie</h3>${pwUl(s.dv)}`:""}
  <h3>Typowe błędy</h3>${pwUl(s.bl)}
  <h3>Wskazówki do arkuszy</h3>${pwUl(s.ws)}
  ${s.r?`<div class="rbox"><h3>Rozszerzenie</h3>${pwUl(s.r)}</div>`:""}</div>

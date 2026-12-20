@@ -42,6 +42,8 @@ Skróty miejsc na stronie: *Karta* = Karta wzorów, *Dod.* = Dodatkowe wzory, *P
 | | pierwiastki wymierne wielomianu, a³+b³, wzór dwumianowy, trójkąt Pascala, symbol Newtona | R | Karta (oznaczone R), Dod., Pew. „Dwumian Newtona”, Zam. | OK |
 | III Równania i nierówności | liniowe, kwadratowe, dwukwadratowe, wielomianowe (iloczynowe, grupowanie), wymierne (iloczynowe) | P | Zam., Otw., Pew. | OK (nowe: dwukwadratowe i grupowanie) |
 | | nierówności wielomianowe i wymierne, Viète, wartość bezwzględna złożona, parametry | R | Pow., Zam., Otw., Pew. | OK |
+| | wzory Viète’a: suma i iloczyn pierwiastków z postaci ogólnej, układanie równania o danych pierwiastkach, pierwiastki liczbami zadanymi, wyrażenia symetryczne | P | Pow. „Wzory Viète’a” (z wyprowadzeniem), Zam. (36), Otw. (56), Karta „Dodatkowe”, Spr. 29 | **OK (nowe)**: 36 zamkniętych i 56 otwartych na poziom podstawowy, z rozwiązaniem krok po kroku i rysunkami paraboli |
+| | Viète’a z parametrem m: Δ > 0, oba pierwiastki dodatnie/ujemne, różne znaki, suma kwadratów = k, |x₁−x₂| = k, pierwiastek k, pierwiastki odwrotne, pierwiastki przesunięte (x₁+3), x₁³+x₂³, x₁/x₂+x₂/x₁ | R | Pow., Zam. (64), Otw. (114), Karta „Dodatkowe”, Spr. 29 | **OK (nowe)**: zbiory rozwiązań m wyznaczane z warunków i sprawdzane na siatce; rozwiązania w `viete.js` |
 | IV Układy równań | liniowe, tekstowe, jedno liniowe + jedno kwadratowe | P | Zam., Otw. (nowe), Pew. (nowe) | OK (nowe) |
 | | układy równań kwadratowych (okręgi) | R | Pew. „Okrąg i prosta”, Otw. | **OK (nowe)**: 12 otwartych + 7 zamkniętych (R): prosta–okrąg, dwa okręgi, hiperbola, dwie parabole, układy symetryczne, parametr, okrąg–parabola, styczne z punktu, nierówności kratowe (Pow. „Układy równań”, Spr. 28) |
 | V Funkcje | odczyt z wykresu (dziedzina, zbiór wartości, miejsca zerowe, monotoniczność, f(x)>c) | P | Zam. i Otw. z wykresami (Etap A), Pew., P/F | OK |
@@ -138,3 +140,13 @@ Strona dostała nowy układ: boczna nawigacja z grupami (Nauka, Ćwiczenia, Spra
 ## Skład wzorów
 
 Cały zapis matematyczny (ułamki piętrowe, pierwiastki z kreską, potęgi i indeksy, wartość bezwzględna, przedziały, granice, logarytmy, trygonometria, symbole geometrii, symbol Newtona) jest składany jak w arkuszu CKE przez **KaTeX 0.16.22** dołączony lokalnie (`katex/`: JS, CSS i fonty woff2; bez CDN, działa offline po załadowaniu). Teksty w `data*.js`, generatorach, `powt.js` itd. nie zostały zmienione: zapis liniowy konwertuje w przeglądarce `math.js` (leksykon + parser z priorytetami, nie regex) przez `mathdom.js` (obserwator DOM, renderowanie leniwe, etykiety SVG). Gdy parser nie ma pewności, tekst zostaje bez zmian. Test: `node tests/mathtest.js` (patrz nagłówek pliku).
+
+## 9. Wzory Viète’a (`viete.js`)
+
+* Zakres: x₁+x₂ = −b/a, x₁·x₂ = c/a z postaci ogólnej; układanie równania o danych pierwiastkach (z najmniejszymi całkowitymi współczynnikami); pierwiastki liczbami zadanymi (jeden znany → drugi i parametr); wyrażenia symetryczne (x₁²+x₂², x₁³+x₂³, 1/x₁+1/x₂, |x₁−x₂|, (x₁−x₂)²); równanie z parametrem m (Δ > 0, oba pierwiastki dodatnie/ujemne, różne znaki, suma kwadratów = k, |x₁−x₂| = k, pierwiastek k, pierwiastki odwrotne, przesunięcie x₁+3).
+* Liczba zadań w bankach (po zbudowaniu): podstawa – 36 zamkniętych i 56 otwartych; rozszerzenie – 64 zamknięte i 114 otwartych (minimum wymagane: 50 zamkniętych i 100 otwartych na rozszerzenie).
+* Wyniki liczone w liczbach wymiernych (pary licznik/mianownik); każde zadanie ma `check()`. Zbiory rozwiązań z parametrem wyznaczane są przez badanie warunków na siatce; `mset` sprawdza na siatce ¼, czy końce przedziałów są całkowite. Szablony ponawiają losowanie wewnętrznie, więc generatory nie zgłaszają wyjątków do konsoli.
+* Powtórki: podrozdział „Wzory Viète’a” z wyprowadzeniem wzorów z postaci iloczynowej i z jawnych wzorów na pierwiastki.
+* Karta: w „Dodatkowych wzorach” dopisano wzory: układanie równania, (x₁−x₂)² = Δ/a², pierwiastki przesunięte (x₁+t), x₁/x₂+x₂/x₁. Podstawowe wzory Viète’a są już w karcie CKE w `data.js` (zapis istniejący, nie zmieniany; nie sprawdzono ponownie treści oryginalnego PDF karty).
+* Sprawdzian: 29. wersja jest tematyczna (wzory Viète’a); pozostałe wersje mieszają nowe zadania z resztą banku.
+* Weryfikacja: headless Edge – 0 błędów konsoli; skan wzorców (brak NaN/undefined/„= X = X”) bez problemów; `tests/mathtest.js all` – WYNIK: OK. Rachunki kilkudziesięciu przykładów sprawdzone ręcznie.

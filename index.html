@@ -286,7 +286,7 @@ html[data-theme=light] .spbar{background:rgba(255,255,255,.97)}
 </section>
 <section id="spr">
 <h2>Sprawdź wiedzę</h2>
-<p class="mut">Skrócony sprawdzian w stylu egzaminu (oficjalny arkusz: 50 pkt, 180 min; tu mniej zadań, czas proporcjonalny do punktów): 28 różnych wersji na każdym poziomie (wersje 21–28 są tematyczne: wartość bezwzględna, dowody, przekroje, mieszana, złożenia i monotoniczność, ciągi, prosta i parabola, układy równań), każda z nowymi zadaniami. Podstawa: Prawda/Fałsz, zadania zamknięte i otwarte. Rozszerzenie: zadania otwarte.</p>
+<p class="mut">Skrócony sprawdzian w stylu egzaminu (oficjalny arkusz: 50 pkt, 180 min; tu mniej zadań, czas proporcjonalny do punktów): 29 różnych wersji na każdym poziomie (wersje 21–29 są tematyczne: wartość bezwzględna, dowody, przekroje, mieszana, złożenia i monotoniczność, ciągi, prosta i parabola, układy równań, wzory Viète’a), każda z nowymi zadaniami. Podstawa: Prawda/Fałsz, zadania zamknięte i otwarte. Rozszerzenie: zadania otwarte.</p>
 <div class="lvl"><button id="sbp" class="on" onclick="setS('p')">Poziom podstawowy</button><button id="sbr" onclick="setS('r')">Poziom rozszerzony</button></div>
 <div class="card"><div class="flt"><select id="sv"></select><label class="chk"><input type="checkbox" id="stm" checked> <span id="stl">Licznik czasu (3,6 min na punkt, jak na maturze: 180 min na 50 pkt)</span></label><button class="act" onclick="spStart()">Rozpocznij sprawdzian</button></div></div>
 <div id="sprbar"></div>
@@ -347,6 +347,7 @@ html[data-theme=light] .spbar{background:rgba(255,255,255,.97)}
 <script src="gluk2.js"></script>
 <script src="gluk3.js"></script>
 <script src="gluk4.js"></script>
+<script src="viete.js"></script>
 <script src="clean.js"></script>
 <script src="zam.js"></script>
 <script src="otw.js"></script>
@@ -360,7 +361,7 @@ const GROUPS=[
 ["Start",[["start","🏠","Start","Skróty, poziom i postępy"]]],
 ["Nauka",[["wzory","📐","Karta wzorów","Wzory CKE i dodatkowe, z przykładami"],["powt","📚","Powtórki","Dział po dziale: teoria, błędy, przykłady"],["kroki","🪜","Rozwiązania krok po kroku","Wszystkie pewniaki rozpisane na kroki"]]],
 ["Ćwiczenia",[["pewniaki","⭐","Pewniaki","Typy zadań, które wracają co roku"],["zamkniete","✅","Zadania zamknięte","Test A–D z natychmiastowym sprawdzeniem"],["otwarte","✍️","Zadania otwarte","Rozwiązania i schemat punktowania"],["pf","⚖️","Prawda/Fałsz","Stwierdzenia jak na nowej maturze"]]],
-["Sprawdziany",[["spr","🎯","Sprawdź wiedzę","28 wersji sprawdzianu z licznikiem czasu"]]],
+["Sprawdziany",[["spr","🎯","Sprawdź wiedzę","29 wersji sprawdzianu z licznikiem czasu"]]],
 ["Materiały",[["arkusze","🗂️","Arkusze","Arkusze CKE i budowa egzaminu"],["klucz","🔑","Klucz odpowiedzi","Zbiorcze odpowiedzi do zadań"]]]];
 const tabs=GROUPS.flatMap(g=>g[1].map(t=>[t[0],t[2]]));
 const TABINFO={};GROUPS.forEach(g=>g[1].forEach(t=>TABINFO[t[0]]={g:g[0],t:t[2],ic:t[1],d:t[3]}));

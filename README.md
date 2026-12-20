@@ -10,8 +10,9 @@ Interaktywna strona do nauki do matury z matematyki — poziom podstawowy i rozs
 - pewniaki — zadania, które najczęściej wracają na maturze,
 - rozwiązania krok po kroku,
 - zadania zamknięte, otwarte oraz prawda/fałsz,
-- „Sprawdź wiedzę" — szybkie testy,
-- Powtórki,
+- „Sprawdź wiedzę" — szybkie testy (29 wersji, w tym wersja tematyczna o wzorach Viète’a),
+- wzory Viète’a: odczyt sumy i iloczynu pierwiastków, układanie równania, wyrażenia symetryczne, równanie z parametrem m (podstawa i rozszerzenie; zadania z rysunkami paraboli),
+- Powtórki (w tym „Wzory Viète’a” z wyprowadzeniem),
 - ciemny motyw.
 
 ## Skład wzorów
